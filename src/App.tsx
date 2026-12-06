@@ -41,7 +41,6 @@ const skillGroups = [
 
 function Header() {
   const [open, setOpen] = useState(false);
-  const location = useLocation();
   const links = [
     ["/", "Home"], ["/about", "About"], ["/skills", "Skills"],
     ["/projects", "Projects"], ["/design", "Design"], ["/contact", "Contact"],
