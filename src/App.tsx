@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { Link, NavLink, Route, Routes } from "react-router-dom";
-import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Code2, ExternalLink, Menu, Palette, X } from "lucide-react";
+import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Code2, ExternalLink, Palette, Sparkles } from "lucide-react";
+import type { IconType } from "react-icons";
+import { SiTypescript, SiJavascript, SiPython, SiPhp, SiDart, SiMysql, SiReact, SiVite, SiTailwindcss, SiHtml5, SiCss3, SiNodedotjs, SiFastapi, SiPostgresql, SiSqlite, SiOpencv, SiGit, SiGithub, SiVercel, SiRender, SiPostman, SiFigma, SiAdobephotoshop, SiAdobeillustrator, SiOnnx } from "react-icons/si";
 import logoIcon from "../assets/logo-icon.png";
 import logoFull from "../assets/logo-full.png";
 import cvFile from "../cv.pdf?url";
@@ -48,7 +50,7 @@ function Header() {
   return (
     <header className="site-header">
       <div className="container nav-shell">
-        <Link to="/" className="brand" onClick={() => setOpen(false)}>
+        <Link to="/" className="brand">
           <img src={logoIcon} alt="" /><span>ÒYÈLÓDÌ</span>
         </Link>
         <button className="mobile-menu" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
@@ -104,9 +106,9 @@ function Home() {
 
 type Project = typeof projects[number];
 function ProjectCard({project}: {project:Project}) {
-  return <article className="project-card"><div className="project-art"><div className="project-art-top"><span>ÒYÈLÓDÌ / SYSTEM {project.number}</span><span>{project.status === "Production deployment available" ? "LIVE" : "BUILDING"}</span></div><div className="project-art-center"><span>{project.mark}</span><div className="art-lines"><i/><i/><i/></div></div><div className="project-art-bottom"><span>SELECTED SYSTEM</span><span>{project.number} / 02</span></div></div>
+  return <article className="project-card"><div className="project-art"><div className="project-art-top"><span>ÒYÈLÓDÌ / SYSTEM {project.number}</span><span>FEATURED WORK</span></div><div className="project-art-center"><span>{project.mark}</span><div className="art-lines"><i/><i/><i/></div></div><div className="project-art-bottom"><span>SELECTED SYSTEM</span><span>{project.number} / 02</span></div></div>
     <div className="project-card-body"><p className="eyebrow">{project.type}</p><h3>{project.name}</h3><p className="body-copy">{project.description}</p><div className="tag-list">{project.stack.map(s=><span key={s}>{s}</span>)}</div>
-      <div className="project-card-footer">{project.liveUrl ? <a className="text-link" href={project.liveUrl} target="_blank" rel="noreferrer">Open live project <ExternalLink size={15}/></a> : <span className="muted-note">Live preview will be added when deployed</span>}<span className="project-number">{project.number}</span></div>
+      <div className="project-card-footer">{project.liveUrl ? <a className="text-link" href={project.liveUrl} target="_blank" rel="noreferrer">Open live project <ExternalLink size={15}/></a> : <span className="muted-note">Project details available on request</span>}<span className="project-number">{project.number}</span></div>
     </div></article>;
 }
 
@@ -118,24 +120,39 @@ function About() {
       </div></div></div></main>;
 }
 
+const skillIcons: Record<string, IconType> = {
+  TypeScript: SiTypescript, JavaScript: SiJavascript, Python: SiPython, PHP: SiPhp, Dart: SiDart, SQL: SiPostgresql,
+  React: SiReact, Vite: SiVite, "Tailwind CSS": SiTailwindcss, HTML: SiHtml5, CSS: SiCss3,
+  "Node.js": SiNodedotjs, FastAPI: SiFastapi, PostgreSQL: SiPostgresql, MySQL: SiMysql, SQLite: SiSqlite,
+  "Computer Vision": SiOpencv, "ONNX Runtime": SiOnnx, Git: SiGit, GitHub: SiGithub, Vercel: SiVercel,
+  Render: SiRender, Postman: SiPostman, Figma: SiFigma, "Graphic Design": SiAdobephotoshop,
+  "Brand Identity": SiAdobeillustrator
+};
+
 function Skills() {
   return <main className="page-main"><div className="container"><PageIntro eyebrow="02 / CAPABILITIES" title="Tools for turning ideas into products." description="A growing toolkit across software engineering, AI-enabled systems and visual design. These are the areas I work with and continue to develop."/>
-    <div className="skills-grid">{skillGroups.map((g,i)=><article className="skill-card" key={g.title}><span className="skill-index">0{i+1}</span><h2>{g.title}</h2><div className="tag-list">{g.items.map(item=><span key={item}>{item}</span>)}</div></article>)}</div>
+    <div className="skills-grid">{skillGroups.map((g,i)=><article className="skill-card" key={g.title}><div className="skill-card-heading"><span className="skill-index">0{i+1}</span><span className="skill-count">{String(g.items.length).padStart(2,"0")} SKILLS</span></div><h2>{g.title}</h2><div className="skill-logo-grid">{g.items.map(item=>{const SkillIcon=skillIcons[item];return <div className="skill-logo-item" key={item}>{SkillIcon?<SkillIcon aria-hidden="true"/>:<Code2 aria-hidden="true"/>}<span>{item}</span></div>;})}</div></article>)}</div>
     <div className="note-panel"><Code2 size={22}/><p>My approach is practical: choose tools that solve the problem, keep the architecture understandable and build for the people who will use the product.</p></div></div></main>;
 }
 
 function Projects() {
   return <main className="page-main"><div className="container"><PageIntro eyebrow="03 / SELECTED WORK" title="Systems built with purpose." description="A selection of software projects across healthcare and education. Where a public deployment is available, you can open the working application directly."/>
     <div className="project-grid project-grid-page">{projects.map(p=><ProjectCard key={p.number} project={p}/>)}</div>
-    <div className="project-note"><p className="eyebrow">MORE WORK IN PROGRESS</p><p className="body-copy">Additional systems and creative projects will be added as their public previews are ready.</p></div></div></main>;
+    <div className="project-note"><p className="eyebrow">LOOKING FOR SOMETHING ELSE?</p><h2>There is more to explore.</h2><p className="body-copy">I have worked on other projects beyond the selected pieces shown here. Get in touch if you would like to see more of my work, discuss a particular solution or request additional project details.</p><Link className="text-link" to="/contact">Ask me about other projects <ArrowUpRight size={16}/></Link></div></div></main>;
 }
 
-const designCategories = ["All", "Flyers", "Branding", "Social Media", "Event Graphics"];
+const designServices = [
+  {number:"01",title:"Brand identity",description:"Visual direction, logo systems, color palettes and the details that make a brand recognizable.",icon:"✳"},
+  {number:"02",title:"Campaign & flyer design",description:"Purposeful promotional graphics for announcements, launches, events and campaigns.",icon:"▧"},
+  {number:"03",title:"Social media design",description:"Consistent, platform-ready visual content built to communicate clearly and hold attention.",icon:"◫"},
+  {number:"04",title:"Print & editorial",description:"Layouts and print materials with considered typography, hierarchy and production-ready detail.",icon:"▤"}
+];
 function Design() {
-  const [filter,setFilter]=useState("All");
-  return <main className="page-main"><div className="container"><PageIntro eyebrow="04 / CREATIVE DESIGN" title="Visuals with a clear identity." description="A dedicated space for selected graphic design work. The gallery is prepared for original artwork and case studies to be added."/>
-    <div className="filter-tabs">{designCategories.map(f=><button key={f} className={filter===f?"selected":""} onClick={()=>setFilter(f)}>{f}</button>)}</div>
-    <div className="design-empty-grid">{(filter==="All"?["Flyer design","Brand identity","Social media graphics","Event artwork","Business cards","Campaign visuals"]: [filter+" showcase"]).map((x,i)=><div className="design-placeholder" key={x}><Palette size={24}/><b>{x}</b><span>ARTWORK SLOT {String(i+1).padStart(2,"0")}</span></div>)}</div>
+  return <main className="page-main"><div className="container"><PageIntro eyebrow="04 / CREATIVE DESIGN" title="Design that gives ideas a visual voice." description="Graphic design is a core part of my work, not an afterthought. With around five years of design experience, I approach each brief with attention to identity, clarity and craft."/>
+    <section className="design-feature"><div className="design-feature-copy"><p className="eyebrow">ÒYÈLÓDÌ STUDIO / CREATIVE PRACTICE</p><h2>Make it clear. Make it memorable.</h2><p className="body-copy">From brand identity to campaign graphics, I enjoy turning a message into a visual system that feels intentional and consistent. This page introduces the areas I work across while I prepare selected original pieces for the portfolio gallery.</p><Link className="button button-gold" to="/contact">Discuss a design project <ArrowUpRight size={17}/></Link></div><div className="design-feature-art"><div className="design-art-frame"><span>O.</span><i>FORM / FUNCTION / FEELING</i><b>ÒYÈLÓDÌ<br/>STUDIO</b><small>CREATIVE DESIGN PRACTICE · EST. 2021</small></div></div></section>
+    <div className="design-services-heading"><p className="eyebrow">AREAS OF PRACTICE</p><h2>What I can help you create.</h2></div>
+    <div className="design-services-grid">{designServices.map(item=><article className="design-service-card" key={item.number}><span className="design-service-number">{item.number}</span><span className="design-service-symbol">{item.icon}</span><h3>{item.title}</h3><p className="body-copy">{item.description}</p></article>)}</div>
+    <div className="design-contact-strip"><div><p className="eyebrow">HAVE A DESIGN BRIEF?</p><h2>Let's give it a strong visual direction.</h2></div><Link className="button button-outline" to="/contact">Start a conversation <ArrowUpRight size={16}/></Link></div>
     </div></main>;
 }
 
