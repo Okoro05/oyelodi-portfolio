@@ -26,12 +26,16 @@ document.addEventListener('DOMContentLoaded', () => {
     root.setAttribute('data-theme', 'light');
   }
 
-  themeToggle.addEventListener('click', () => {
-    const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-    const next = current === 'light' ? 'dark' : 'light';
-    root.setAttribute('data-theme', next);
-    localStorage.setItem('oyelodi-theme', next);
-  });
+  if (themeToggle) {
+    themeToggle.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'light' ? 'true' : 'false');
+    themeToggle.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      const next = current === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      themeToggle.setAttribute('aria-pressed', next === 'light' ? 'true' : 'false');
+      localStorage.setItem('oyelodi-theme', next);
+    });
+  }
 
   /* ============================================
      Nav: scrolled state + mobile burger
@@ -43,18 +47,40 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const burger = document.getElementById('nav-burger');
   const navLinks = document.querySelector('.nav-links');
-  burger.addEventListener('click', () => {
-    const open = navLinks.classList.toggle('mobile-open');
-    navLinks.style.cssText = open
-      ? 'display:flex; flex-direction:column; position:fixed; top:70px; right:5%; background:var(--bg-panel); border:1px solid var(--border); border-radius:16px; padding:20px 28px; gap:16px; z-index:99;'
-      : '';
-  });
-  navLinks.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
+  if (burger && navLinks) {
+    const closeMenu = () => {
       navLinks.classList.remove('mobile-open');
       navLinks.style.cssText = '';
+      burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-label', 'Open navigation menu');
+    };
+    burger.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('mobile-open');
+      navLinks.style.cssText = open
+        ? 'display:flex; flex-direction:column; position:fixed; top:70px; right:5%; background:var(--bg-panel); border:1px solid var(--border); border-radius:16px; padding:20px 28px; gap:16px; z-index:99; box-shadow:0 18px 50px var(--shadow);'
+        : '';
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
     });
-  });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeMenu();
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 860) closeMenu();
+    });
+  }
+  if (navLinks) {
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        navLinks.classList.remove('mobile-open');
+        navLinks.style.cssText = '';
+        if (burger) {
+          burger.setAttribute('aria-expanded', 'false');
+          burger.setAttribute('aria-label', 'Open navigation menu');
+        }
+      });
+    });
+  }
 
   /* ============================================
      Scroll-reveal (IntersectionObserver)
@@ -168,6 +194,17 @@ document.addEventListener('DOMContentLoaded', () => {
       ).join('');
       return `
         <article class="project-card">
+          <div class="project-preview" aria-hidden="true">
+            <div class="project-preview-top">
+              <span class="project-preview-label">ÒYÈLÓDÌ / SELECTED SYSTEM</span>
+              <span class="project-preview-code">0${index + 1}</span>
+            </div>
+            <div class="project-preview-line"></div>
+            <div class="project-preview-bottom">
+              <span class="project-preview-label">PROJECT PREVIEW</span>
+              <span class="project-preview-mark">${project.title.split(/\\s+/).map(word => word[0]).slice(0, 2).join('').toUpperCase()}</span>
+            </div>
+          </div>
           <span class="project-index">${String(index + 1).padStart(2, '0')}</span>
           <h3>${project.title}</h3>
           <p class="project-tag">${project.category}</p>
@@ -191,9 +228,10 @@ document.addEventListener('DOMContentLoaded', () => {
      ============================================ */
   const pinWrap = document.getElementById('pin-wrap');
   const pinTrack = document.getElementById('pin-track');
-  const pinStage = pinWrap.querySelector('.pin-stage');
+  const pinStage = pinWrap ? pinWrap.querySelector('.pin-stage') : null;
 
   function setPinHeight() {
+    if (!pinWrap || !pinTrack || !pinStage) return 0;
     const trackWidth = pinTrack.scrollWidth;
     const viewportWidth = pinStage.clientWidth;
     const scrollDistance = Math.max(trackWidth - viewportWidth, 0);
@@ -223,12 +261,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  window.addEventListener('scroll', updatePinTrack, { passive: true });
-  window.addEventListener('resize', () => {
-    scrollDistance = setPinHeight();
+  if (pinWrap && pinTrack && pinStage) {
+    window.addEventListener('scroll', updatePinTrack, { passive: true });
+    window.addEventListener('resize', () => {
+      scrollDistance = setPinHeight();
+      updatePinTrack();
+    });
     updatePinTrack();
-  });
-  updatePinTrack();
+  }
 
   /* ============================================
      Design gallery filtering
