@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link, NavLink, Route, Routes } from "react-router-dom";
-import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Code2, ExternalLink, Menu, Palette, X } from "lucide-react";
+import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Code2, ExternalLink, Palette } from "lucide-react";
 import type { IconType } from "react-icons";
 import { SiTypescript, SiJavascript, SiPython, SiPhp, SiDart, SiMysql, SiReact, SiVite, SiTailwindcss, SiHtml5, SiCss, SiNodedotjs, SiFastapi, SiPostgresql, SiSqlite, SiOpencv, SiGit, SiGithub, SiVercel, SiRender, SiPostman, SiFigma, SiOnnx } from "react-icons/si";
 import logoIcon from "../assets/logo-icon.png";
@@ -42,7 +42,6 @@ const skillGroups = [
 ];
 
 function Header() {
-  const [open, setOpen] = useState(false);
   const links = [
     ["/", "Home"], ["/about", "About"], ["/skills", "Skills"],
     ["/projects", "Projects"], ["/design", "Design"], ["/contact", "Contact"],
@@ -53,17 +52,13 @@ function Header() {
         <Link to="/" className="brand">
           <img src={logoIcon} alt="" /><span>ÒYÈLÓDÌ</span>
         </Link>
-        <button className="mobile-menu" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
-        <nav className={`nav-links ${open ? "is-open" : ""}`} aria-label="Main navigation">
+        <nav className="nav-links" aria-label="Main navigation">
           {links.map(([path, label]) => (
-            <NavLink key={path} to={path} end={path === "/"} onClick={() => setOpen(false)} className={({isActive}) => isActive ? "active" : ""}>{label}</NavLink>
+            <NavLink key={path} to={path} end={path === "/"} className={({isActive}) => isActive ? "active" : ""}>{label}</NavLink>
           ))}
-          <a className="nav-cta" href={cvFile} download="Oyelodi-CV.pdf" onClick={() => setOpen(false)}>Download CV <ArrowUpRight size={14}/></a>
+          <a className="nav-cta" href={cvFile} download="Oyelodi-CV.pdf">Download CV <ArrowUpRight size={14}/></a>
         </nav>
       </div>
-      {open && <button className="menu-backdrop" aria-label="Close navigation" onClick={() => setOpen(false)} />}
     </header>
   );
 }
