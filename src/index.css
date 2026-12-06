@@ -114,3 +114,53 @@ h2{font:500 clamp(2.2rem,4vw,3.6rem)/1.08 Fraunces,serif;letter-spacing:-.04em;m
 @media(max-width:900px){.nav-links{gap:16px}.nav-links a{font-size:.65rem}.hero-grid{gap:35px}.about-layout,.contact-layout{gap:45px}}
 @media(max-width:720px){.container{width:min(100% - 36px,560px)}.site-header{height:70px}.mobile-menu{display:block}.nav-links{display:none;position:absolute;top:70px;left:0;right:0;padding:24px;background:#100d09;border-bottom:1px solid rgba(212,168,40,.2);flex-direction:column;align-items:stretch;gap:20px}.nav-links.is-open{display:flex}.nav-links a{font-size:.78rem}.nav-cta{justify-content:center}.menu-backdrop{display:block;position:fixed;inset:70px 0 0;background:rgba(0,0,0,.5);border:0;z-index:-1}.hero-section{padding:78px 0 28px;min-height:auto}.hero-grid,.split-callout,.about-layout,.contact-layout{grid-template-columns:1fr;gap:42px}.hero-copy h1{font-size:clamp(3.2rem,14vw,4.8rem)}.hero-card{transform:none}.hero-bottom{margin-top:60px;font-size:.52rem}.section-block{padding:70px 0}.section-heading{align-items:flex-start;gap:20px;flex-direction:column}.project-grid,.skills-grid{grid-template-columns:1fr}.page-main{padding:55px 0 80px}.page-intro{padding:18px 0 42px}.page-intro h1{font-size:clamp(2.9rem,13vw,4.2rem)}.about-layout{gap:38px}.portrait-placeholder{max-width:330px;margin:auto;width:100%}.design-empty-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-inner{align-items:flex-start;flex-direction:column}.terminal-content{padding:26px 20px}.terminal-foot{font-size:.53rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* Refined always-visible navigation and branded skills/design layouts */
+.nav-links{display:flex;align-items:center;gap:clamp(12px,2vw,27px);white-space:nowrap}
+.nav-links a{font-size:.68rem}
+.skill-card-heading{display:flex;align-items:center;justify-content:space-between}
+.skill-count{font:.58rem 'JetBrains Mono',monospace;letter-spacing:.1em;color:#756954}
+.skill-logo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.skill-logo-item{min-height:76px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;background:#100d09;border:1px solid rgba(212,168,40,.12);color:#d4a828;transition:transform .2s,border-color .2s,background .2s}
+.skill-logo-item:hover{transform:translateY(-3px);border-color:rgba(212,168,40,.55);background:#1c150b}
+.skill-logo-item svg{width:23px;height:23px}
+.skill-logo-item span{font:.57rem 'JetBrains Mono',monospace;color:#b8aa94;line-height:1.4}
+.project-note h2{font-size:clamp(1.8rem,3vw,2.6rem);margin:0 0 10px}
+.project-note .body-copy{max-width:720px;margin-bottom:0}
+.project-note .text-link{margin-top:12px}
+.design-feature{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:stretch;border:1px solid rgba(212,168,40,.22);background:#14100b;padding:clamp(24px,4vw,48px)}
+.design-feature-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.design-feature-copy h2{font-size:clamp(2.2rem,4vw,3.7rem);margin-bottom:16px}
+.design-feature-copy .button{margin-top:18px}
+.design-feature-art{min-height:360px;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,rgba(212,168,40,.15),transparent 55%),#0b0806;border:1px solid rgba(212,168,40,.15);padding:22px}
+.design-art-frame{width:min(100%,340px);aspect-ratio:4/5;border:1px solid rgba(212,168,40,.55);padding:22px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#21180d,#100d09);box-shadow:14px 14px 0 rgba(212,168,40,.08)}
+.design-art-frame>span{font:500 4.6rem Fraunces,serif;color:#f2cb6b}
+.design-art-frame i,.design-art-frame small{font:.55rem 'JetBrains Mono',monospace;color:#a89a82;letter-spacing:.12em;font-style:normal}
+.design-art-frame b{font:500 clamp(2.1rem,4vw,3.4rem)/.95 Fraunces,serif;color:#f5efe4;letter-spacing:-.04em}
+.design-services-heading{margin:76px 0 28px}
+.design-services-heading h2{font-size:clamp(2rem,3.5vw,3rem)}
+.design-services-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.design-service-card{position:relative;min-height:235px;padding:24px 18px;background:#16110c;border:1px solid rgba(212,168,40,.18)}
+.design-service-number{font:.62rem 'JetBrains Mono',monospace;color:#d4a828}
+.design-service-symbol{display:block;margin:23px 0 14px;color:#f2cb6b;font:2rem Fraunces,serif}
+.design-service-card h3{font:500 1.25rem Fraunces,serif;margin:0 0 8px}
+.design-service-card .body-copy{font-size:.78rem;margin:0}
+.design-contact-strip{margin-top:58px;padding:30px;border:1px solid rgba(212,168,40,.25);display:flex;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(110deg,#1a1309,#100d09)}
+.design-contact-strip h2{font-size:clamp(1.7rem,3vw,2.5rem)}
+.design-contact-strip .button{flex-shrink:0}
+@media(max-width:900px){.nav-links{gap:10px}.nav-links a{font-size:.59rem}.design-services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+ .site-header{height:auto;min-height:70px}
+ .nav-shell{min-height:70px;display:block;padding-top:0;padding-bottom:0}
+ .brand{height:68px;width:max-content}
+ .nav-links{display:flex;position:static;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:0 0 13px;gap:21px;background:transparent;border:0;flex-direction:row;align-items:center}
+ .nav-links::-webkit-scrollbar{display:none}
+ .nav-links a{font-size:.64rem;flex:0 0 auto;padding:5px 0}
+ .nav-links .nav-cta{padding:8px 10px}
+ .design-feature{grid-template-columns:1fr}
+ .design-feature-art{min-height:320px}
+ .design-services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .design-contact-strip{align-items:flex-start;flex-direction:column}
+ .skill-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:390px){.nav-links{gap:16px}.skill-logo-item{min-height:70px}.skill-logo-item span{font-size:.52rem}}
