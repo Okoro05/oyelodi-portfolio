@@ -202,7 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="project-preview-line"></div>
             <div class="project-preview-bottom">
               <span class="project-preview-label">PROJECT PREVIEW</span>
-              <span class="project-preview-mark">${project.title.split(/\\s+/).map(word => word[0]).slice(0, 2).join('').toUpperCase()}</span>
+              <span class="project-preview-mark">${project.title.split(/\s+/).map(word => word[0]).slice(0, 2).join('').toUpperCase()}</span>
             </div>
           </div>
           <span class="project-index">${String(index + 1).padStart(2, '0')}</span>
