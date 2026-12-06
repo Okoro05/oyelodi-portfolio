@@ -22,13 +22,13 @@ const projects = [
   },
   {
     number: "02",
-    name: "Education Enterprise Platform",
-    type: "Education Technology · Enterprise Software",
-    description: "A modular education management system designed around role-based access and connected academic, finance and campus workflows.",
-    stack: ["TypeScript", "Node.js", "PostgreSQL", "RBAC", "REST API"],
+    name: "Edu Platform",
+    type: "Education Technology · Multi-Platform System",
+    description: "A modular education platform connecting student, staff and institutional workflows across academic management, finance, campus services and administration.",
+    stack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "RBAC"],
     status: "Project in development",
     liveUrl: undefined,
-    mark: "EP",
+    mark: "EDU",
   },
 ];
 
