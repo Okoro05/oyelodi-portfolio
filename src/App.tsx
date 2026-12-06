@@ -120,8 +120,8 @@ const skillIcons: Record<string, IconType> = {
   React: SiReact, Vite: SiVite, "Tailwind CSS": SiTailwindcss, HTML: SiHtml5, CSS: SiCss,
   "Node.js": SiNodedotjs, FastAPI: SiFastapi, PostgreSQL: SiPostgresql, MySQL: SiMysql, SQLite: SiSqlite,
   "Computer Vision": SiOpencv, "ONNX Runtime": SiOnnx, Git: SiGit, GitHub: SiGithub, Vercel: SiVercel,
-  Render: SiRender, Postman: SiPostman, Figma: SiFigma, "Graphic Design": SiAdobephotoshop,
-  "Brand Identity": SiAdobeillustrator
+  Render: SiRender, Postman: SiPostman, Figma: SiFigma, "Graphic Design": SiFigma,
+  "Brand Identity": SiFigma
 };
 
 function Skills() {
