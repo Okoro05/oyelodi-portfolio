@@ -8,7 +8,7 @@ import logoFull from "../assets/logo-full.png";
 import cvFile from "../cv.pdf?url";
 
 const liveAnemoScan = "https://anemoscan-binary-frontend.vercel.app";
-const liveEduPlatform = "https://edu-platform-okoro2.vercel.app";
+const liveEduPlatform = "https://education-enterprise-platform-okoro2.vercel.app";
 
 const projects = [
   {
@@ -24,7 +24,7 @@ const projects = [
   },
   {
     number: "02",
-    name: "Edu Platform",
+    name: "Education Enterprise Platform",
     type: "Education Technology · Multi-Platform System",
     description: "A modular education platform connecting student, staff and institutional workflows across academic management, finance, campus services and administration. The public frontend preview is deployed while API and database setup are completed.",
     stack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "RBAC"],
