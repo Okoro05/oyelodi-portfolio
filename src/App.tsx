@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { Link, NavLink, Route, Routes } from "react-router-dom";
-import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Code2, ExternalLink, Palette, Sparkles } from "lucide-react";
+import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Code2, ExternalLink, Menu, Palette, X } from "lucide-react";
 import type { IconType } from "react-icons";
-import { SiTypescript, SiJavascript, SiPython, SiPhp, SiDart, SiMysql, SiReact, SiVite, SiTailwindcss, SiHtml5, SiCss3, SiNodedotjs, SiFastapi, SiPostgresql, SiSqlite, SiOpencv, SiGit, SiGithub, SiVercel, SiRender, SiPostman, SiFigma, SiAdobephotoshop, SiAdobeillustrator, SiOnnx } from "react-icons/si";
+import { SiTypescript, SiJavascript, SiPython, SiPhp, SiDart, SiMysql, SiReact, SiVite, SiTailwindcss, SiHtml5, SiCss, SiNodedotjs, SiFastapi, SiPostgresql, SiSqlite, SiOpencv, SiGit, SiGithub, SiVercel, SiRender, SiPostman, SiFigma, SiOnnx } from "react-icons/si";
 import logoIcon from "../assets/logo-icon.png";
 import logoFull from "../assets/logo-full.png";
 import cvFile from "../cv.pdf?url";
@@ -122,7 +122,7 @@ function About() {
 
 const skillIcons: Record<string, IconType> = {
   TypeScript: SiTypescript, JavaScript: SiJavascript, Python: SiPython, PHP: SiPhp, Dart: SiDart, SQL: SiPostgresql,
-  React: SiReact, Vite: SiVite, "Tailwind CSS": SiTailwindcss, HTML: SiHtml5, CSS: SiCss3,
+  React: SiReact, Vite: SiVite, "Tailwind CSS": SiTailwindcss, HTML: SiHtml5, CSS: SiCss,
   "Node.js": SiNodedotjs, FastAPI: SiFastapi, PostgreSQL: SiPostgresql, MySQL: SiMysql, SQLite: SiSqlite,
   "Computer Vision": SiOpencv, "ONNX Runtime": SiOnnx, Git: SiGit, GitHub: SiGithub, Vercel: SiVercel,
   Render: SiRender, Postman: SiPostman, Figma: SiFigma, "Graphic Design": SiAdobephotoshop,
