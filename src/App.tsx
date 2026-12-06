@@ -1,6 +1,6 @@
-import { useState } from "react";
-import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
-import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Code2, ExternalLink, Github, Menu, Palette, X } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { Link, NavLink, Route, Routes } from "react-router-dom";
+import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Code2, ExternalLink, Menu, Palette, X } from "lucide-react";
 import logoIcon from "../assets/logo-icon.png";
 import logoFull from "../assets/logo-full.png";
 import cvFile from "../cv.pdf?url";
@@ -141,7 +141,7 @@ function Design() {
 
 function Contact() {
   const [sent,setSent]=useState(false);
-  function submit(e:React.FormEvent<HTMLFormElement>) {
+  function submit(e:FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data=new FormData(e.currentTarget);
     const subject=encodeURIComponent("Portfolio enquiry from "+String(data.get("name")));
