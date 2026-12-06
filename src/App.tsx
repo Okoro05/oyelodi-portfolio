@@ -8,6 +8,7 @@ import logoFull from "../assets/logo-full.png";
 import cvFile from "../cv.pdf?url";
 
 const liveAnemoScan = "https://anemoscan-binary-frontend.vercel.app";
+const liveEduPlatform = "https://edu-platform-okoro2.vercel.app";
 
 const projects = [
   {
@@ -18,16 +19,18 @@ const projects = [
     stack: ["React", "FastAPI", "Python", "ONNX", "PostgreSQL"],
     liveUrl: liveAnemoScan,
     status: "Production deployment available",
+    linkLabel: "Open live project",
     mark: "AS",
   },
   {
     number: "02",
     name: "Edu Platform",
     type: "Education Technology · Multi-Platform System",
-    description: "A modular education platform connecting student, staff and institutional workflows across academic management, finance, campus services and administration.",
+    description: "A modular education platform connecting student, staff and institutional workflows across academic management, finance, campus services and administration. The public frontend preview is deployed while API and database setup are completed.",
     stack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "RBAC"],
-    status: "Project in development",
-    liveUrl: undefined,
+    status: "Frontend deployed · API and database setup pending",
+    liveUrl: liveEduPlatform,
+    linkLabel: "Open frontend preview",
     mark: "EDU",
   },
 ];
@@ -102,8 +105,8 @@ function Home() {
 type Project = typeof projects[number];
 function ProjectCard({project}: {project:Project}) {
   return <article className="project-card"><div className="project-art"><div className="project-art-top"><span>ÒYÈLÓDÌ / SYSTEM {project.number}</span><span>FEATURED WORK</span></div><div className="project-art-center"><span>{project.mark}</span><div className="art-lines"><i/><i/><i/></div></div><div className="project-art-bottom"><span>SELECTED SYSTEM</span><span>{project.number} / 02</span></div></div>
-    <div className="project-card-body"><p className="eyebrow">{project.type}</p><h3>{project.name}</h3><p className="body-copy">{project.description}</p><div className="tag-list">{project.stack.map(s=><span key={s}>{s}</span>)}</div>
-      <div className="project-card-footer">{project.liveUrl ? <a className="text-link" href={project.liveUrl} target="_blank" rel="noreferrer">Open live project <ExternalLink size={15}/></a> : <span className="muted-note">Project details available on request</span>}<span className="project-number">{project.number}</span></div>
+    <div className="project-card-body"><p className="eyebrow">{project.type}</p><h3>{project.name}</h3><p className="body-copy">{project.description}</p><p className="muted-note">{project.status}</p><div className="tag-list">{project.stack.map(s=><span key={s}>{s}</span>)}</div>
+      <div className="project-card-footer">{project.liveUrl ? <a className="text-link" href={project.liveUrl} target="_blank" rel="noreferrer">{project.linkLabel} <ExternalLink size={15}/></a> : <span className="muted-note">Project details available on request</span>}<span className="project-number">{project.number}</span></div>
     </div></article>;
 }
 
