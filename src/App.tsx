@@ -25,6 +25,7 @@ const projects = [
     description: "A modular education management system designed around role-based access and connected academic, finance and campus workflows.",
     stack: ["TypeScript", "Node.js", "PostgreSQL", "RBAC", "REST API"],
     status: "Project in development",
+    liveUrl: undefined,
     mark: "EP",
   },
 ];
