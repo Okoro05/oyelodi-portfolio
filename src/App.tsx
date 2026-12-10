@@ -6,6 +6,9 @@ import { SiTypescript, SiJavascript, SiPython, SiPhp, SiDart, SiMysql, SiReact, 
 import logoIcon from "../assets/logo-icon.png";
 import logoFull from "../assets/logo-full.png";
 import cvFile from "../cv.pdf?url";
+import * as pdfjsLib from "pdfjs-dist";
+import pdfWorkerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
 const liveAnemoScan = "https://anemoscan-binary-frontend.vercel.app";
 const liveEduPlatform = "https://edu-platform-okoro2.vercel.app";
@@ -75,7 +78,7 @@ function Header() {
           {links.map(([path, label]) => (
             <NavLink key={path} to={path} end={path === "/"} className={({isActive}) => isActive ? "active" : ""}>{label}</NavLink>
           ))}
-          <Link className="nav-cta" to="/cv">View CV <ExternalLink size={14}/></Link><a className="nav-cta" href={cvFile} download="Oyelodi-Inioluwanimi-CV.pdf">Download CV <ArrowUpRight size={14}/></a>
+          <Link className="nav-cta" to="/cv">View CV <ExternalLink size={14}/></Link>
         </nav>
       </div>
     </header>
@@ -130,7 +133,7 @@ function About({profile}:{profile:PublicProfile}) {
   return <main className="page-main"><div className="container"><PageIntro eyebrow="01 / ABOUT" title="The person behind the work." description={profile.role+" with a creative mindset, interested in building useful systems and making digital experiences feel considered."}/>
     <div className="about-layout"><div className="portrait-placeholder">{profile.portrait?<img className="portfolio-founder-portrait" src={profile.portrait} alt={"Portrait of "+profile.name}/>:<div className="portrait-inner"><span className="portrait-plus">＋</span><strong>Your portrait goes here</strong><small>PERSONAL PHOTO PLACEHOLDER</small></div>}<span className="portrait-label">{profile.name.toUpperCase()}</span></div>
       <div className="about-text"><p className="eyebrow">A LITTLE ABOUT ME</p><h2>Building across technology and creativity.</h2><p className="body-copy">I'm a computer science graduate and full-stack developer with a strong creative side. I build software and design its identity, with interests across healthcare technology, educational systems, AI-assisted applications and digital media.</p><p className="body-copy">I enjoy working across the full product lifecycle: understanding a problem, shaping the interface, building the system behind it and refining the details that make it useful. I also bring around five years of graphic design experience to the way I approach visual communication.</p>
-        <div className="about-facts"><div><b>01</b><span>Full-stack development</span></div><div><b>02</b><span>AI & applied technology</span></div><div><b>03</b><span>Creative design</span></div></div><div className="button-row"><Link className="button button-gold" to="/cv">View my CV <ExternalLink size={16}/></Link><a className="button button-outline" href={cvFile} download="Oyelodi-Inioluwanimi-CV.pdf">Download CV <ArrowUpRight size={16}/></a></div>
+        <div className="about-facts"><div><b>01</b><span>Full-stack development</span></div><div><b>02</b><span>AI & applied technology</span></div><div><b>03</b><span>Creative design</span></div></div><div className="button-row"><Link className="button button-gold" to="/cv">View my CV <ExternalLink size={16}/></Link></div>
       </div></div></div></main>;
 }
 
@@ -187,18 +190,87 @@ function Contact({socialLinks,profile}:{socialLinks:SocialLink[];profile:PublicP
 }
 
 function CVViewer() {
-  useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("download") !== "1") return;
-    const link = document.createElement("a");
-    link.href = cvFile;
-    link.download = "Oyelodi-Inioluwanimi-CV.pdf";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-  }, []);
-  return <main className="page-main"><div className="container"><PageIntro eyebrow="CV / CURRICULUM VITAE" title="Oyelodi Inioluwanimi" description="View my professional CV directly in your browser, or download a copy for later."/><div className="button-row" style={{marginBottom:24}}><a className="button button-gold" href={cvFile} target="_blank" rel="noreferrer">Open PDF in new tab <ExternalLink size={16}/></a><a className="button button-outline" href={cvFile} download="Oyelodi-Inioluwanimi-CV.pdf">Download CV <ArrowUpRight size={16}/></a></div><iframe title="Oyelodi Inioluwanimi CV" src={cvFile} style={{width:"100%",height:"min(82vh, 1100px)",minHeight:620,border:"1px solid var(--line, #6b5634)",borderRadius:8,background:"#fff"}}/><p className="muted-note" style={{marginTop:14}}>If your browser does not display PDFs inline, use “Open PDF in new tab” above.</p></div></main>;
-}
+  const [document, setDocument] = useState<pdfjsLib.PDFDocumentProxy | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [pageNumbers, setPageNumbers] = useState<number[]>([]);
+  const viewerRef = useRef<HTMLDivElement>(null);
+  const canvasRefs = useRef<(HTMLCanvasElement | null)[]>([]);
 
+  useEffect(() => {
+    let active = true;
+    const task = pdfjsLib.getDocument({ url: cvFile });
+    task.promise.then((pdf) => {
+      if (!active) { void pdf.destroy(); return; }
+      setDocument(pdf);
+      setPageNumbers(Array.from({ length: pdf.numPages }, (_, index) => index + 1));
+      setLoading(false);
+    }).catch((reason: unknown) => {
+      if (!active) return;
+      setError(reason instanceof Error ? reason.message : "The CV could not be displayed.");
+      setLoading(false);
+    });
+    return () => {
+      active = false;
+      void task.destroy();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!document || !viewerRef.current) return;
+    let cancelled = false;
+    let renderTasks: ReturnType<Awaited<ReturnType<typeof document.getPage>>["render"]>[] = [];
+    const renderPages = async () => {
+      renderTasks.forEach((task) => task.cancel());
+      renderTasks = [];
+      const containerWidth = viewerRef.current?.clientWidth ?? 800;
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      for (const pageNumber of pageNumbers) {
+        if (cancelled) return;
+        const canvas = canvasRefs.current[pageNumber - 1];
+        if (!canvas) continue;
+        const page = await document.getPage(pageNumber);
+        const baseViewport = page.getViewport({ scale: 1 });
+        const scale = Math.max(0.5, (containerWidth - 32) / baseViewport.width);
+        const viewport = page.getViewport({ scale });
+        const context = canvas.getContext("2d");
+        if (!context) continue;
+        canvas.width = Math.floor(viewport.width * pixelRatio);
+        canvas.height = Math.floor(viewport.height * pixelRatio);
+        canvas.style.width = `${viewport.width}px`;
+        canvas.style.height = `${viewport.height}px`;
+        const task = page.render({
+          canvasContext: context,
+          viewport,
+          transform: pixelRatio === 1 ? null : [pixelRatio, 0, 0, pixelRatio, 0, 0]
+        });
+        renderTasks.push(task);
+        try { await task.promise; } catch (reason) {
+          if (!cancelled && !(reason instanceof Error && reason.name === "RenderingCancelledException")) {
+            setError("A page of the CV could not be rendered.");
+          }
+        }
+      }
+    };
+    void renderPages();
+    const observer = new ResizeObserver(() => { void renderPages(); });
+    observer.observe(viewerRef.current);
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+      renderTasks.forEach((task) => task.cancel());
+    };
+  }, [document, pageNumbers]);
+
+  return <main className="page-main"><div className="container">
+    <PageIntro eyebrow="CV / CURRICULUM VITAE" title="Oyelodi Inioluwanimi" description="Professional experience, technical skills and education."/>
+    {loading && <p role="status" className="muted-note">Loading CV…</p>}
+    {error && <p role="alert" className="muted-note">{error}</p>}
+    <div ref={viewerRef} style={{width:"100%",display:"grid",justifyItems:"center",gap:20,padding:"16px 0",background:"#e8e8e8",borderRadius:10,overflow:"hidden"}}>
+      {pageNumbers.map((pageNumber) => <canvas key={pageNumber} ref={(node) => { canvasRefs.current[pageNumber - 1] = node; }} aria-label={`CV page ${pageNumber}`} style={{display:"block",maxWidth:"100%",height:"auto",background:"#fff",boxShadow:"0 2px 12px rgba(0,0,0,.16)"}} />)}
+    </div>
+  </div></main>;
+}
 function NotFound() {
   return <main className="page-main"><div className="container not-found"><p className="eyebrow">404 / PAGE NOT FOUND</p><h1>This page isn't here.</h1><Link className="button button-gold" to="/">Return home <ArrowLeft size={16}/></Link></div></main>;
 }
