@@ -176,9 +176,7 @@ function Contact({socialLinks,profile}:{socialLinks:SocialLink[];profile:PublicP
     e.preventDefault();
     const data=new FormData(e.currentTarget);
     const subject=encodeURIComponent("Portfolio enquiry from "+String(data.get("name")));
-    const body=encodeURIComponent("Name: "+data.get("name")+"
-Email: "+data.get("email")+"
-Project details: "+data.get("message"));
+    const body=encodeURIComponent("Name: "+data.get("name")+"\\nEmail: "+data.get("email")+"\\nProject details: "+data.get("message"));
     window.location.href="mailto:inijesukyau@gmail.com?subject="+subject+"&body="+body;
     setSent(true);
   }
