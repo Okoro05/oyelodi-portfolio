@@ -242,7 +242,7 @@ function CVViewer() {
         const task = page.render({
           canvasContext: context,
           viewport,
-          transform: pixelRatio === 1 ? null : [pixelRatio, 0, 0, pixelRatio, 0, 0]
+          transform: pixelRatio === 1 ? undefined : [pixelRatio, 0, 0, pixelRatio, 0, 0]
         });
         renderTasks.push(task);
         try { await task.promise; } catch (reason) {
