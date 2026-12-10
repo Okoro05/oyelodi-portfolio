@@ -171,3 +171,5 @@ h2{font:500 clamp(2.2rem,4vw,3.6rem)/1.08 Fraunces,serif;letter-spacing:-.04em;m
 
 /* Shared founder portrait from the central media library */
 .portrait-placeholder .portfolio-founder-portrait{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:cover;object-position:center 18%;display:block}.portrait-placeholder .portrait-label{z-index:2;background:linear-gradient(transparent,rgba(0,0,0,.72));padding:24px 0 10px;bottom:14px}
+
+.cv-action-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.cv-action-row .button{margin:0}
