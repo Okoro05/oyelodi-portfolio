@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link, NavLink, Route, Routes } from "react-router-dom";
 import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Code2, ExternalLink, Palette } from "lucide-react";
 import type { IconType } from "react-icons";
@@ -78,7 +78,7 @@ function PageIntro({eyebrow, title, description}: {eyebrow:string; title:string;
   return <div className="page-intro"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p className="lead">{description}</p></div>;
 }
 
-function Home() {
+function Home({projects}:{projects:Project[]}) {
   return <main>
     <section className="hero-section"><div className="hero-glow" />
       <div className="container hero-grid">
@@ -133,7 +133,7 @@ function Skills() {
     <div className="note-panel"><Code2 size={22}/><p>My approach is practical: choose tools that solve the problem, keep the architecture understandable and build for the people who will use the product.</p></div></div></main>;
 }
 
-function Projects() {
+function Projects({projects}:{projects:Project[]}) {
   return <main className="page-main"><div className="container"><PageIntro eyebrow="03 / SELECTED WORK" title="Systems built with purpose." description="A selection of software projects across healthcare and education. Where a public deployment is available, you can open the working application directly."/>
     <div className="project-grid project-grid-page">{projects.map(p=><ProjectCard key={p.number} project={p}/>)}</div>
     <div className="project-note"><p className="eyebrow">LOOKING FOR SOMETHING ELSE?</p><h2>There is more to explore.</h2><p className="body-copy">I have worked on other projects beyond the selected pieces shown here. Get in touch if you would like to see more of my work, discuss a particular solution or request additional project details.</p><Link className="text-link" to="/contact">Ask me about other projects <ArrowUpRight size={16}/></Link></div></div></main>;
@@ -175,5 +175,30 @@ function NotFound() {
 }
 
 export default function App() {
-  return <div className="app-shell"><Header/><Routes><Route path="/" element={<Home/>}/><Route path="/about" element={<About/>}/><Route path="/skills" element={<Skills/>}/><Route path="/projects" element={<Projects/>}/><Route path="/design" element={<Design/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<NotFound/>}/></Routes><Footer/></div>;
+  const [liveProjects,setLiveProjects]=useState<Project[]>(projects);
+  useEffect(()=>{
+    let mounted=true;
+    fetch("https://oyelodi-creative-technology.vercel.app/api/public/portfolio",{headers:{Accept:"application/json"}})
+      .then(response=>{if(!response.ok)throw new Error("Portfolio content API unavailable");return response.json();})
+      .then(data=>{
+        if(!mounted||!Array.isArray(data.projects)||data.projects.length===0)return;
+        const mapped:Project[]=data.projects.map((item:any,index:number)=>{
+          const original=item.slug==="anemoscan-platform"?projects[0]:item.slug==="edu-platform"?projects[1]:undefined;
+          return {
+            number:String(index+1).padStart(2,"0"),
+            name:item.title||original?.name||"Portfolio project",
+            type:item.category?item.category+" · Project":original?.type||"Selected project",
+            description:item.description||item.summary||original?.description||"",
+            stack:original?.stack||[],
+            liveUrl:item.project_url||undefined,
+            status:item.slug==="edu-platform"?"Development paused · Public preview available":original?.status||"Published project",
+            linkLabel:"Open live project",
+            mark:original?.mark||"OY"
+          };
+        });
+        setLiveProjects(mapped);
+      }).catch(()=>{});
+    return ()=>{mounted=false;};
+  },[]);
+  return <div className="app-shell"><Header/><Routes><Route path="/" element={<Home projects={liveProjects}/>}/><Route path="/about" element={<About/>}/><Route path="/skills" element={<Skills/>}/><Route path="/projects" element={<Projects projects={liveProjects}/>}/><Route path="/design" element={<Design/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<NotFound/>}/></Routes><Footer/></div>;
 }
