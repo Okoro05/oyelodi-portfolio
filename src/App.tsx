@@ -8,7 +8,7 @@ import logoFull from "../assets/logo-full.png";
 import cvFile from "../cv.pdf?url";
 
 const liveAnemoScan = "https://anemoscan-binary-frontend.vercel.app";
-const liveEduPlatform = "https://education-enterprise-platform-okoro2.vercel.app";
+const liveEduPlatform = "https://edu-platform-okoro2.vercel.app";
 
 const projects = [
   {
@@ -24,13 +24,13 @@ const projects = [
   },
   {
     number: "02",
-    name: "Education Enterprise Platform",
+    name: "Edu Platform",
     type: "Education Technology · Multi-Platform System",
-    description: "A modular education platform connecting student, staff and institutional workflows across academic management, finance, campus services and administration. The public frontend preview is deployed while API and database setup are completed.",
+    description: "A modular education platform connecting student, staff and institutional workflows across academic management, finance, campus services and administration. The public frontend preview is available while the wider platform remains in development.",
     stack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "RBAC"],
-    status: "Frontend deployed · API and database setup pending",
+    status: "Development paused · Public preview available",
     liveUrl: liveEduPlatform,
-    linkLabel: "Open frontend preview",
+    linkLabel: "Open live preview",
     mark: "EDU",
   },
 ];
@@ -165,7 +165,7 @@ function Contact() {
     setSent(true);
   }
   return <main className="page-main"><div className="container"><PageIntro eyebrow="05 / CONTACT" title="Have a system to build?" description="Tell me a little about what you're working on. I'm open to thoughtful collaborations, freelance work and new opportunities."/>
-    <div className="contact-layout"><div className="contact-details"><p className="eyebrow">GET IN TOUCH</p><a href="mailto:inijesukyau@gmail.com">inijesukyau@gmail.com <ArrowUpRight size={16}/></a><a href="https://wa.me/2347018624286" target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={16}/></a><a href="https://www.linkedin.com/in/inioluwanimi-oyelodi-0a0a58401/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={16}/></a><p className="muted-note">Ogun State, Nigeria · Available remotely</p></div>
+    <div className="contact-layout"><div className="contact-details"><p className="eyebrow">GET IN TOUCH</p><a href="mailto:inijesukyau@gmail.com">inijesukyau@gmail.com <ArrowUpRight size={16}/></a><a href="https://wa.me/2347018624286" target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={16}/></a><a href="https://www.linkedin.com/in/inioluwanimi" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={16}/></a><a href="https://x.com/i_oyelodi" target="_blank" rel="noreferrer">X / Twitter <ArrowUpRight size={16}/></a><a href="https://www.tiktok.com/@ini1_05" target="_blank" rel="noreferrer">TikTok <ArrowUpRight size={16}/></a><p className="muted-note">Ogun State, Nigeria · Available remotely</p></div>
       <form className="contact-form" onSubmit={submit}><label>Your name<input name="name" required placeholder="Your name"/></label><label>Email address<input name="email" type="email" required placeholder="you@example.com"/></label><label>Tell me about your project<textarea name="message" required rows={5} placeholder="What would you like to build?"/></label><button className="button button-gold" type="submit">Prepare message <ArrowUpRight size={17}/></button>{sent&&<p className="form-hint">Your email app should open with the message prepared. If it doesn't, email me directly.</p>}</form>
     </div></div></main>;
 }
