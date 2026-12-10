@@ -176,7 +176,9 @@ function Contact({socialLinks,profile}:{socialLinks:SocialLink[];profile:PublicP
     e.preventDefault();
     const data=new FormData(e.currentTarget);
     const subject=encodeURIComponent("Portfolio enquiry from "+String(data.get("name")));
-    const body=encodeURIComponent("Name: "+data.get("name")+"\nEmail: "+data.get("email")+"\nProject details: "+data.get("message"));
+    const body=encodeURIComponent("Name: "+data.get("name")+"
+Email: "+data.get("email")+"
+Project details: "+data.get("message"));
     window.location.href="mailto:inijesukyau@gmail.com?subject="+subject+"&body="+body;
     setSent(true);
   }
@@ -186,7 +188,20 @@ function Contact({socialLinks,profile}:{socialLinks:SocialLink[];profile:PublicP
     </div></div></main>;
 }
 
-function CVViewer() {\n  useEffect(() => {\n    if (new URLSearchParams(window.location.search).get("download") !== "1") return;\n    const link = document.createElement("a");\n    link.href = cvFile;\n    link.download = "Oyelodi-Inioluwanimi-CV.pdf";\n    document.body.appendChild(link);\n    link.click();\n    link.remove();\n  }, []);\n  return <main className="page-main"><div className="container"><PageIntro eyebrow="CV / CURRICULUM VITAE" title="Oyelodi Inioluwanimi" description="View my professional CV directly in your browser, or download a copy for later."/><div className="button-row" style={{marginBottom:24}}><a className="button button-gold" href={cvFile} target="_blank" rel="noreferrer">Open PDF in new tab <ExternalLink size={16}/></a><a className="button button-outline" href={cvFile} download="Oyelodi-Inioluwanimi-CV.pdf">Download CV <ArrowUpRight size={16}/></a></div><iframe title="Oyelodi Inioluwanimi CV" src={cvFile} style={{width:"100%",height:"min(82vh, 1100px)",minHeight:620,border:"1px solid var(--line, #6b5634)",borderRadius:8,background:"#fff"}}/><p className="muted-note" style={{marginTop:14}}>If your browser does not display PDFs inline, use “Open PDF in new tab” above.</p></div></main>;\n}\n\nfunction NotFound() {
+function CVViewer() {
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("download") !== "1") return;
+    const link = document.createElement("a");
+    link.href = cvFile;
+    link.download = "Oyelodi-Inioluwanimi-CV.pdf";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  }, []);
+  return <main className="page-main"><div className="container"><PageIntro eyebrow="CV / CURRICULUM VITAE" title="Oyelodi Inioluwanimi" description="View my professional CV directly in your browser, or download a copy for later."/><div className="button-row" style={{marginBottom:24}}><a className="button button-gold" href={cvFile} target="_blank" rel="noreferrer">Open PDF in new tab <ExternalLink size={16}/></a><a className="button button-outline" href={cvFile} download="Oyelodi-Inioluwanimi-CV.pdf">Download CV <ArrowUpRight size={16}/></a></div><iframe title="Oyelodi Inioluwanimi CV" src={cvFile} style={{width:"100%",height:"min(82vh, 1100px)",minHeight:620,border:"1px solid var(--line, #6b5634)",borderRadius:8,background:"#fff"}}/><p className="muted-note" style={{marginTop:14}}>If your browser does not display PDFs inline, use “Open PDF in new tab” above.</p></div></main>;
+}
+
+function NotFound() {
   return <main className="page-main"><div className="container not-found"><p className="eyebrow">404 / PAGE NOT FOUND</p><h1>This page isn't here.</h1><Link className="button button-gold" to="/">Return home <ArrowLeft size={16}/></Link></div></main>;
 }
 
