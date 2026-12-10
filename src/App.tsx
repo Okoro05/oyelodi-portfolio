@@ -75,7 +75,7 @@ function Header() {
           {links.map(([path, label]) => (
             <NavLink key={path} to={path} end={path === "/"} className={({isActive}) => isActive ? "active" : ""}>{label}</NavLink>
           ))}
-          <a className="nav-cta" href={cvFile} target="_blank" rel="noreferrer">View CV <ExternalLink size={14}/></a><a className="nav-cta" href={cvFile} download="Oyelodi_Inioluwanimi_Full_Stack_Developer_CV.pdf">Download CV <ArrowUpRight size={14}/></a>
+          <a className="nav-cta" href={cvFile} download="Oyelodi-CV.pdf">Download CV <ArrowUpRight size={14}/></a>
         </nav>
       </div>
     </header>
@@ -130,7 +130,7 @@ function About({profile}:{profile:PublicProfile}) {
   return <main className="page-main"><div className="container"><PageIntro eyebrow="01 / ABOUT" title="The person behind the work." description={profile.role+" with a creative mindset, interested in building useful systems and making digital experiences feel considered."}/>
     <div className="about-layout"><div className="portrait-placeholder">{profile.portrait?<img className="portfolio-founder-portrait" src={profile.portrait} alt={"Portrait of "+profile.name}/>:<div className="portrait-inner"><span className="portrait-plus">＋</span><strong>Your portrait goes here</strong><small>PERSONAL PHOTO PLACEHOLDER</small></div>}<span className="portrait-label">{profile.name.toUpperCase()}</span></div>
       <div className="about-text"><p className="eyebrow">A LITTLE ABOUT ME</p><h2>Building across technology and creativity.</h2><p className="body-copy">I'm a computer science graduate and full-stack developer with a strong creative side. I build software and design its identity, with interests across healthcare technology, educational systems, AI-assisted applications and digital media.</p><p className="body-copy">I enjoy working across the full product lifecycle: understanding a problem, shaping the interface, building the system behind it and refining the details that make it useful. I also bring around five years of graphic design experience to the way I approach visual communication.</p>
-        <div className="about-facts"><div><b>01</b><span>Full-stack development</span></div><div><b>02</b><span>AI & applied technology</span></div><div><b>03</b><span>Creative design</span></div></div><div className="cv-action-row"><a className="button button-gold" href={cvFile} target="_blank" rel="noreferrer">View CV <ExternalLink size={16}/></a><a className="button button-outline" href={cvFile} download="Oyelodi_Inioluwanimi_Full_Stack_Developer_CV.pdf">Download CV <ArrowUpRight size={16}/></a></div>
+        <div className="about-facts"><div><b>01</b><span>Full-stack development</span></div><div><b>02</b><span>AI & applied technology</span></div><div><b>03</b><span>Creative design</span></div></div><a className="text-link" href={cvFile} download="Oyelodi-CV.pdf">Download my CV <ArrowUpRight size={16}/></a>
       </div></div></div></main>;
 }
 
