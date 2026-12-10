@@ -10,6 +10,18 @@ import cvFile from "../cv.pdf?url";
 const liveAnemoScan = "https://anemoscan-binary-frontend.vercel.app";
 const liveEduPlatform = "https://edu-platform-okoro2.vercel.app";
 
+function trackPortfolioEvent(eventName:string,eventData:Record<string,string|number>={}){
+  try{
+    let sessionKey=sessionStorage.getItem("oyelodi.analytics.session");
+    if(!sessionKey){sessionKey=crypto.randomUUID();sessionStorage.setItem("oyelodi.analytics.session",sessionKey);}
+    fetch("https://oyelodi-creative-technology.vercel.app/api/analytics/track",{
+      method:"POST",mode:"cors",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({websiteKey:"oyelodi-portfolio",sessionKey,eventName,path:window.location.pathname,eventData}),
+      keepalive:true
+    }).catch(()=>{});
+  }catch{}
+}
+
 type SocialLink = { platform: string; url: string };
 type PublicProfile = { name: string; role: string; location: string };
 const defaultSocialLinks: SocialLink[] = [{platform:"TikTok",url:"https://www.tiktok.com/@ini1_05"},{platform:"X",url:"https://x.com/i_oyelodi"},{platform:"LinkedIn",url:"https://www.linkedin.com/in/inioluwanimi"}];
@@ -110,7 +122,7 @@ type Project = typeof projects[number];
 function ProjectCard({project}: {project:Project}) {
   return <article className="project-card"><div className="project-art"><div className="project-art-top"><span>ÒYÈLÓDÌ / SYSTEM {project.number}</span><span>FEATURED WORK</span></div><div className="project-art-center"><span>{project.mark}</span><div className="art-lines"><i/><i/><i/></div></div><div className="project-art-bottom"><span>SELECTED SYSTEM</span><span>{project.number} / 02</span></div></div>
     <div className="project-card-body"><p className="eyebrow">{project.type}</p><h3>{project.name}</h3><p className="body-copy">{project.description}</p><p className="muted-note">{project.status}</p><div className="tag-list">{project.stack.map(s=><span key={s}>{s}</span>)}</div>
-      <div className="project-card-footer">{project.liveUrl ? <a className="text-link" href={project.liveUrl} target="_blank" rel="noreferrer">{project.linkLabel} <ExternalLink size={15}/></a> : <span className="muted-note">Project details available on request</span>}<span className="project-number">{project.number}</span></div>
+      <div className="project-card-footer">{project.liveUrl ? <a className="text-link" href={project.liveUrl} target="_blank" rel="noreferrer" onClick={()=>trackPortfolioEvent("project_opened",{projectSlug:project.mark.toLowerCase()})}>{project.linkLabel} <ExternalLink size={15}/></a> : <span className="muted-note">Project details available on request</span>}<span className="project-number">{project.number}</span></div>
     </div></article>;
 }
 
