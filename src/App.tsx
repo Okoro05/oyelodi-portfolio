@@ -219,7 +219,7 @@ function CVViewer() {
   useEffect(() => {
     if (!document || !viewerRef.current) return;
     let cancelled = false;
-    let renderTasks: ReturnType<Awaited<ReturnType<typeof document.getPage>>["render"]>[] = [];
+    let renderTasks: Array<ReturnType<Awaited<ReturnType<typeof document.getPage>>["render"]>> = [];
     const renderPages = async () => {
       renderTasks.forEach((task) => task.cancel());
       renderTasks = [];
