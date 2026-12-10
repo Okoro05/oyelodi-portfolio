@@ -1,5 +1,5 @@
-import { useEffect, useState, type FormEvent } from "react";
-import { Link, NavLink, Route, Routes } from "react-router-dom";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Code2, ExternalLink, Palette } from "lucide-react";
 import type { IconType } from "react-icons";
 import { SiTypescript, SiJavascript, SiPython, SiPhp, SiDart, SiMysql, SiReact, SiVite, SiTailwindcss, SiHtml5, SiCss, SiNodedotjs, SiFastapi, SiPostgresql, SiSqlite, SiOpencv, SiGit, SiGithub, SiVercel, SiRender, SiPostman, SiFigma, SiOnnx } from "react-icons/si";
@@ -182,6 +182,8 @@ export default function App() {
   const [liveProjects,setLiveProjects]=useState<Project[]>(projects);
   const [socialLinks,setSocialLinks]=useState<SocialLink[]>(defaultSocialLinks);
   const [profile,setProfile]=useState<PublicProfile>({name:"Inioluwanimi Oyelodi",role:"Full-Stack Developer & Creative Designer",location:"Nigeria"});
+  const location=useLocation();
+  const lastTrackedPath=useRef("");
   useEffect(()=>{
     let mounted=true;
     fetch("https://oyelodi-creative-technology.vercel.app/api/public/portfolio",{headers:{Accept:"application/json"}})
@@ -208,5 +210,18 @@ export default function App() {
       }).catch(()=>{});
     return ()=>{mounted=false;};
   },[]);
+  useEffect(()=>{
+    if(lastTrackedPath.current===location.pathname)return;
+    lastTrackedPath.current=location.pathname;
+    try{
+      let sessionKey=sessionStorage.getItem("oyelodi.analytics.session");
+      if(!sessionKey){sessionKey=crypto.randomUUID();sessionStorage.setItem("oyelodi.analytics.session",sessionKey);}
+      fetch("https://oyelodi-creative-technology.vercel.app/api/analytics/track",{
+        method:"POST",mode:"cors",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({websiteKey:"oyelodi-portfolio",sessionKey,path:location.pathname,referrer:document.referrer}),
+        keepalive:true
+      }).catch(()=>{});
+    }catch{}
+  },[location.pathname]);
   return <div className="app-shell"><Header/><Routes><Route path="/" element={<Home projects={liveProjects} profile={profile}/>}/><Route path="/about" element={<About profile={profile}/>}/><Route path="/skills" element={<Skills/>}/><Route path="/projects" element={<Projects projects={liveProjects}/>}/><Route path="/design" element={<Design/>}/><Route path="/contact" element={<Contact socialLinks={socialLinks} profile={profile}/>}/><Route path="*" element={<NotFound/>}/></Routes><Footer socialLinks={socialLinks} profile={profile}/></div>;
 }
