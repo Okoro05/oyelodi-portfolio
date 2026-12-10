@@ -10,6 +10,9 @@ import cvFile from "../cv.pdf?url";
 const liveAnemoScan = "https://anemoscan-binary-frontend.vercel.app";
 const liveEduPlatform = "https://edu-platform-okoro2.vercel.app";
 
+type SocialLink = { platform: string; url: string };
+const defaultSocialLinks: SocialLink[] = [{platform:"TikTok",url:"https://www.tiktok.com/@ini1_05"},{platform:"X",url:"https://x.com/i_oyelodi"},{platform:"LinkedIn",url:"https://www.linkedin.com/in/inioluwanimi"}];
+
 const projects = [
   {
     number: "01",
@@ -66,9 +69,9 @@ function Header() {
   );
 }
 
-function Footer() {
+function Footer({socialLinks}:{socialLinks:SocialLink[]}) {
   return <footer className="site-footer"><div className="container footer-inner">
-    <div><span className="footer-brand">ÒYÈLÓDÌ</span><p>Build with purpose. Design with intention.</p></div>
+    <div><span className="footer-brand">ÒYÈLÓDÌ</span><p>Build with purpose. Design with intention.</p><div className="footer-social-links">{socialLinks.map(s=><a key={s.platform} href={s.url} target="_blank" rel="noreferrer">{s.platform} <ArrowUpRight size={13}/></a>)}</div></div>
     <p>© {new Date().getFullYear()} ÒYÈLÓDÌ. Ogun State, Nigeria.</p>
     <a href="mailto:inijesukyau@gmail.com">Let's talk <ArrowUpRight size={15}/></a>
   </div></footer>;
@@ -154,7 +157,7 @@ function Design() {
     </div></main>;
 }
 
-function Contact() {
+function Contact({socialLinks}:{socialLinks:SocialLink[]}) {
   const [sent,setSent]=useState(false);
   function submit(e:FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -165,7 +168,7 @@ function Contact() {
     setSent(true);
   }
   return <main className="page-main"><div className="container"><PageIntro eyebrow="05 / CONTACT" title="Have a system to build?" description="Tell me a little about what you're working on. I'm open to thoughtful collaborations, freelance work and new opportunities."/>
-    <div className="contact-layout"><div className="contact-details"><p className="eyebrow">GET IN TOUCH</p><a href="mailto:inijesukyau@gmail.com">inijesukyau@gmail.com <ArrowUpRight size={16}/></a><a href="https://wa.me/2347018624286" target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={16}/></a><a href="https://www.linkedin.com/in/inioluwanimi" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={16}/></a><a href="https://x.com/i_oyelodi" target="_blank" rel="noreferrer">X / Twitter <ArrowUpRight size={16}/></a><a href="https://www.tiktok.com/@ini1_05" target="_blank" rel="noreferrer">TikTok <ArrowUpRight size={16}/></a><p className="muted-note">Ogun State, Nigeria · Available remotely</p></div>
+    <div className="contact-layout"><div className="contact-details"><p className="eyebrow">GET IN TOUCH</p><a href="mailto:inijesukyau@gmail.com">inijesukyau@gmail.com <ArrowUpRight size={16}/></a><a href="https://wa.me/2347018624286" target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={16}/></a>{socialLinks.map(s=><a key={s.platform} href={s.url} target="_blank" rel="noreferrer">{s.platform} <ArrowUpRight size={16}/></a>)}<p className="muted-note">Ogun State, Nigeria · Available remotely</p></div>
       <form className="contact-form" onSubmit={submit}><label>Your name<input name="name" required placeholder="Your name"/></label><label>Email address<input name="email" type="email" required placeholder="you@example.com"/></label><label>Tell me about your project<textarea name="message" required rows={5} placeholder="What would you like to build?"/></label><button className="button button-gold" type="submit">Prepare message <ArrowUpRight size={17}/></button>{sent&&<p className="form-hint">Your email app should open with the message prepared. If it doesn't, email me directly.</p>}</form>
     </div></div></main>;
 }
@@ -176,6 +179,7 @@ function NotFound() {
 
 export default function App() {
   const [liveProjects,setLiveProjects]=useState<Project[]>(projects);
+  const [socialLinks,setSocialLinks]=useState<SocialLink[]>(defaultSocialLinks);
   useEffect(()=>{
     let mounted=true;
     fetch("https://oyelodi-creative-technology.vercel.app/api/public/portfolio",{headers:{Accept:"application/json"}})
@@ -197,8 +201,9 @@ export default function App() {
           };
         });
         setLiveProjects(mapped);
+        if(Array.isArray(data.socialLinks))setSocialLinks(data.socialLinks);
       }).catch(()=>{});
     return ()=>{mounted=false;};
   },[]);
-  return <div className="app-shell"><Header/><Routes><Route path="/" element={<Home projects={liveProjects}/>}/><Route path="/about" element={<About/>}/><Route path="/skills" element={<Skills/>}/><Route path="/projects" element={<Projects projects={liveProjects}/>}/><Route path="/design" element={<Design/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<NotFound/>}/></Routes><Footer/></div>;
+  return <div className="app-shell"><Header/><Routes><Route path="/" element={<Home projects={liveProjects}/>}/><Route path="/about" element={<About/>}/><Route path="/skills" element={<Skills/>}/><Route path="/projects" element={<Projects projects={liveProjects}/>}/><Route path="/design" element={<Design/>}/><Route path="/contact" element={<Contact socialLinks={socialLinks}/>}/><Route path="*" element={<NotFound/>}/></Routes><Footer socialLinks={socialLinks}/></div>;
 }

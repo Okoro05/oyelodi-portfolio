@@ -164,3 +164,7 @@ h2{font:500 clamp(2.2rem,4vw,3.6rem)/1.08 Fraunces,serif;letter-spacing:-.04em;m
  .skill-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:390px){.nav-links{gap:16px}.skill-logo-item{min-height:70px}.skill-logo-item span{font-size:.52rem}}
+
+.footer-social-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.footer-social-links a{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:.7rem;transition:color .2s}
+.footer-social-links a:hover{color:var(--gold)}
