@@ -68,7 +68,7 @@ function Header() {
  const close=()=>setOpen(false);
  return <header className="site-header"><div className="container nav-shell"><Link to="/" className="brand" onClick={close}><OIMark/><span className="brand-name">Oyelodi Inioluwanimi<small>CREATIVE · TECHNOLOGY</small></span></Link><button className="menu-toggle" type="button" aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{open?<X/>:<Menu/>}</button><nav className={"nav-links"+(open?" is-open":"")} aria-label="Main navigation">{links.map(([path,label])=><NavLink key={path} to={path} end={path==="/"} onClick={close} className={({isActive})=>isActive?"active":""}>{label}</NavLink>)}<Link className="nav-cta" to="/contact" onClick={close}>Hire me <ArrowUpRight size={15}/></Link></nav></div></header>;
 }
-function Footer({socialLinks}:{socialLinks:SocialLink[];profile:PublicProfile}) {
+function Footer({socialLinks}:{socialLinks:SocialLink[]}) {
  return <footer className="site-footer"><div className="container footer-inner"><div className="footer-identity"><OIMark/><div><strong>Oyelodi Inioluwanimi</strong><p>Creative thinking. Thoughtful technology.</p></div></div><div className="footer-social-links">{socialLinks.map(s=><a key={s.platform} href={s.url} target="_blank" rel="noreferrer">{s.platform}<ArrowUpRight size={13}/></a>)}</div><div className="footer-meta"><span>© {new Date().getFullYear()} Oyelodi Inioluwanimi</span><a href="mailto:inijesukyau@gmail.com">Get in touch <ArrowUpRight size={14}/></a></div></div></footer>;
 }
 function PageIntro({eyebrow, title, description}: {eyebrow:string; title:string; description:string}) {
