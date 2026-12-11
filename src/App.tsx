@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from "react";
+import { lazy, Suspense, useEffect, useState, type FormEvent } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Code2, ExternalLink, Menu, X } from "lucide-react";
 import type { IconType } from "react-icons";
@@ -157,6 +157,7 @@ function Contact({socialLinks,profile}:{socialLinks:SocialLink[];profile:PublicP
   async function submit(e:FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if(status==="sending")return;
+    const form=e.currentTarget;
     setStatus("sending");
     try{
       const response=await fetch("https://formspree.io/f/mojgjrkz",{
@@ -165,7 +166,7 @@ function Contact({socialLinks,profile}:{socialLinks:SocialLink[];profile:PublicP
         headers:{Accept:"application/json"}
       });
       if(!response.ok)throw new Error("The message could not be sent.");
-      e.currentTarget.reset();
+      form.reset();
       setStatus("sent");
     }catch{
       setStatus("error");
