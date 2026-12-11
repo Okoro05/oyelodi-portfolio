@@ -353,3 +353,21 @@ button:disabled{opacity:.65;cursor:wait;transform:none}
   .portfolio-page-loader{animation:none;opacity:0;visibility:hidden;pointer-events:none}
   .portfolio-loader-mark,.portfolio-loader-name,.portfolio-loader-caption,.portfolio-loader-track,.portfolio-loader-status,.portfolio-loader-track span{animation:none;opacity:1;transform:none}
 }
+
+
+/* Center footer copyright details and slow the loading progress line */
+.footer-copyright{
+  justify-content:center!important;
+  align-items:center!important;
+  flex-direction:column!important;
+  text-align:center!important;
+  gap:8px!important;
+}
+.portfolio-page-loader{animation-delay:2350ms!important}
+.portfolio-loader-track span{
+  animation-duration:2200ms!important;
+  animation-delay:120ms!important;
+}
+@media(max-width:600px){
+  .footer-copyright{align-items:center!important;text-align:center!important}
+}
