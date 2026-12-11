@@ -206,3 +206,60 @@ body{background:#090b10;color:#f3f0e8}h1,h2,h3,.brand-name,.footer-identity stro
 .note-panel{border-color:rgba(38,139,255,.3);color:#55a5ff;background:#151a22}
 .note-panel p{color:#a5adb8}
 .not-found h1{font-family:"Space Grotesk",sans-serif;color:#f3f0e8}
+
+
+/* Motion system: deliberate, smooth and accessible */
+html{scroll-behavior:smooth}
+.site-header{transition:background 1s ease,border-color 1s ease,backdrop-filter 1s ease}
+.nav-links a,.nav-cta,.menu-toggle{transition:color 1s ease,background 1s ease,border-color 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.nav-links.is-open{animation:nav-reveal 1.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes nav-reveal{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+.app-shell main{animation:page-enter 1.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes page-enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.motion-reveal{opacity:0;transform:translateY(28px);transition:opacity 1.8s cubic-bezier(.2,.7,.2,1),transform 1.8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms);will-change:opacity,transform}
+.motion-reveal.is-visible{opacity:1;transform:translateY(0);will-change:auto}
+.hero-copy .eyebrow,.hero-copy .hero-kicker,.hero-copy h1,.hero-copy .hero-summary,.hero-copy .hero-detail,.hero-copy .button-row,.hero-copy .availability{animation:hero-copy-enter 1.8s cubic-bezier(.2,.7,.2,1) both}
+.hero-copy .eyebrow{animation-delay:.25s}.hero-copy .hero-kicker{animation-delay:.55s}.hero-copy h1{animation-delay:.85s}.hero-copy .hero-summary{animation-delay:1.15s}.hero-copy .hero-detail{animation-delay:1.45s}.hero-copy .button-row{animation-delay:1.75s}.hero-copy .availability{animation-delay:2.05s}
+.hero-visual{animation:hero-visual-enter 2.1s cubic-bezier(.2,.7,.2,1) .65s both}
+@keyframes hero-copy-enter{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hero-visual-enter{from{opacity:0;transform:translate3d(0,32px,0) scale(.97)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+.button,.button-primary,.button-secondary,.button-outline,.button-gold,.text-link{transition:transform 1s cubic-bezier(.2,.7,.2,1),background-color 1s ease,border-color 1s ease,color 1s ease,box-shadow 1s ease}
+.button:hover,.text-link:hover{transform:translateY(-3px)}
+button:disabled{opacity:.65;cursor:wait;transform:none}
+.project-card,.skill-card,.service-card,.design-service-card,.project-art,.skill-logo-item{transition:transform 1s cubic-bezier(.2,.7,.2,1),border-color 1s ease,box-shadow 1s ease,background-color 1s ease}
+.project-card:hover,.skill-card:hover,.service-card:hover,.design-service-card:hover{transform:translateY(-7px);box-shadow:0 22px 55px rgba(0,0,0,.2)}
+.hero-image-frame{isolation:isolate;overflow:hidden;contain:layout paint}
+.hero-image-frame .hero-founder-image{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);display:block;object-fit:cover;object-position:center 18%;opacity:1;visibility:visible;transition:opacity 1.5s ease,transform 1.5s cubic-bezier(.2,.7,.2,1)}
+.hero-image-frame:hover .hero-founder-image{transform:scale(1.035)}
+.portrait-placeholder{overflow:hidden;isolation:isolate}
+.portrait-placeholder .portfolio-founder-portrait{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:cover;object-position:center 18%;display:block;opacity:1;visibility:visible;transition:opacity 1.5s ease,transform 1.5s cubic-bezier(.2,.7,.2,1)}
+.portrait-placeholder:hover .portfolio-founder-portrait{transform:scale(1.025)}
+.founder-image-fallback{position:absolute;inset:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse,rgba(38,139,255,.16),transparent 65%),#111720;color:#a5adb8;font:600 .62rem "Space Grotesk",sans-serif;letter-spacing:.14em}
+.portrait-placeholder .founder-image-fallback{inset:14px}
+.founder-image-fallback .oi-mark{width:66px;height:66px}
+.form-error{margin:0;color:#ff9b9b;font-size:.82rem;line-height:1.6}
+.contact-form button:focus-visible,.button:focus-visible,.nav-links a:focus-visible,.footer-social-links a:focus-visible{outline:2px solid #55a5ff;outline-offset:4px}
+
+/* Footer alignment: identity stays anchored; all supporting content is centered */
+.footer-inner{display:grid;grid-template-columns:1fr;justify-items:center;align-items:center;gap:20px}
+.footer-identity{justify-self:start}
+.footer-social-links{grid-row:auto;justify-content:center;align-items:center;width:100%;margin:0}
+.footer-meta{grid-column:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;width:100%;padding-top:18px}
+.footer-meta a{order:0;justify-content:center}
+.footer-meta span{order:1}
+@media(max-width:780px){
+ .footer-inner{grid-template-columns:1fr;justify-items:center;gap:18px}
+ .footer-identity{justify-self:start;width:100%}
+ .footer-social-links{justify-content:center}
+ .footer-meta{align-items:center;flex-direction:column}
+}
+@media(max-width:720px){
+ .motion-reveal{transition-duration:1.5s;transform:translateY(20px)}
+ .hero-visual{animation-duration:1.8s}
+ .hero-copy .eyebrow,.hero-copy .hero-kicker,.hero-copy h1,.hero-copy .hero-summary,.hero-copy .hero-detail,.hero-copy .button-row,.hero-copy .availability{animation-duration:1.5s}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .app-shell main,.motion-reveal,.hero-copy .eyebrow,.hero-copy .hero-kicker,.hero-copy h1,.hero-copy .hero-summary,.hero-copy .hero-detail,.hero-copy .button-row,.hero-copy .availability,.hero-visual{opacity:1!important;transform:none!important}
+}
