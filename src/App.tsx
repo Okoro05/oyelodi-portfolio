@@ -65,7 +65,7 @@ const skillGroups = [
   { title: "Tools & Workflow", items: ["Git", "GitHub", "VS Code", "Vercel", "Render", "Postman"] },
 ];
 
-function OIMark({className=""}:{className?:string}){return <span className={"oi-mark "+className} aria-label="OI monogram"><span>O</span><i>I</i></span>;}
+function OIMark({className=""}:{className?:string}){return <img className={"oi-mark "+className} src="/brand/oi-monogram.svg" alt="OI monogram" />;}
 function FounderPortrait({className=""}:{className?:string}) {
  const [failed,setFailed]=useState(false);
  if(failed)return <div className={"founder-image-fallback "+className} role="img" aria-label="Founder portrait unavailable"><OIMark/><span>OYEL0DI INIOLUWANIMI</span></div>;
@@ -73,9 +73,19 @@ function FounderPortrait({className=""}:{className?:string}) {
 }
 function Header() {
  const [open,setOpen]=useState(false);
- const links=[["/","Home"],["/about","About"],["/skills","Skills"],["/projects","Projects"],["/design","Design"],["/services","Services"],["/contact","Contact"]];
+ const links=[["/","Home"],["/about","About"],["/projects","Projects"],["/services","Services"],["/skills","Skills"],["/design","Design"],["/contact","Contact"]];
  const close=()=>setOpen(false);
- return <header className="site-header"><div className="container nav-shell"><Link to="/" className="brand" onClick={close}><OIMark/><span className="brand-name">Oyelodi Inioluwanimi<small>CREATIVE · TECHNOLOGY</small></span></Link><button className="menu-toggle" type="button" aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{open?<X/>:<Menu/>}</button><nav className={"nav-links"+(open?" is-open":"")} aria-label="Main navigation">{links.map(([path,label])=><NavLink key={path} to={path} end={path==="/"} onClick={close} className={({isActive})=>isActive?"active":""}>{label}</NavLink>)}<Link className="nav-cta" to="/contact" onClick={close}>Hire me <ArrowUpRight size={15}/></Link></nav></div></header>;
+ return <header className="site-header"><div className="container nav-shell">
+  <Link to="/" className="brand" onClick={close} aria-label="Oyelodi Inioluwanimi home">
+   <OIMark/><span className="brand-divider" aria-hidden="true"/>
+   <span className="brand-name"><strong>OYÈLODÌ</strong><b>INIOLUWANIMI</b><small>CREATIVE <i>•</i> DESIGN <i>•</i> TECHNOLOGY</small></span>
+  </Link>
+  <button className="menu-toggle" type="button" aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{open?<X/>:<Menu/>}</button>
+  <nav className={"nav-links"+(open?" is-open":"")} aria-label="Main navigation">
+   {links.map(([path,label])=><NavLink key={path} to={path} end={path==="/"} onClick={close} className={({isActive})=>isActive?"active":""}>{label}</NavLink>)}
+   <Link className="nav-cta" to="/contact" onClick={close}><ArrowUpRight size={16}/> Hire Me</Link>
+  </nav>
+ </div></header>;
 }
 function Footer({socialLinks}:{socialLinks:SocialLink[]}) {
  return <footer className="site-footer"><div className="container footer-inner">
