@@ -73,12 +73,12 @@ function FounderPortrait({className=""}:{className?:string}) {
 }
 function Header() {
  const [open,setOpen]=useState(false);
- const links=[["/","Home"],["/about","About"],["/projects","Projects"],["/services","Services"],["/skills","Skills"],["/design","Design"],["/contact","Contact"]];
+ const links=[["/","Home"],["/about","About"],["/projects","Projects"],["/services","Services"],["/skills","Skills"],["/contact","Contact"]];
  const close=()=>setOpen(false);
  return <header className="site-header"><div className="container nav-shell">
   <Link to="/" className="brand" onClick={close} aria-label="Oyelodi Inioluwanimi home">
    <OIMark/><span className="brand-divider" aria-hidden="true"/>
-   <span className="brand-name"><strong>Oyelodi</strong><b>Inioluwanimi</b><small>CREATIVE <i>•</i> DESIGN <i>•</i> TECHNOLOGY</small></span>
+   <span className="brand-name"><strong>OYELODI</strong><b>INIOLUWANIMI</b><small>CREATIVE <i>•</i> DESIGN <i>•</i> TECHNOLOGY</small></span>
   </Link>
   <button className="menu-toggle" type="button" aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{open?<X/>:<Menu/>}</button>
   <nav className={"nav-links"+(open?" is-open":"")} aria-label="Main navigation">
