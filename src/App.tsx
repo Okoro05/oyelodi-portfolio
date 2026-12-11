@@ -194,7 +194,7 @@ export default function App() {
 
   useEffect(()=>{
     setShowPageLoader(true);
-    const timer=window.setTimeout(()=>setShowPageLoader(false),2300);
+    const timer=window.setTimeout(()=>setShowPageLoader(false),3100);
     return()=>window.clearTimeout(timer);
   },[location.pathname]);
 
