@@ -400,3 +400,10 @@ button:disabled{opacity:.65;cursor:wait;transform:none}
 .portfolio-loader-mark{width:76px;height:58px;border-radius:0}
 .footer-identity .oi-mark{width:50px;height:44px}
 .founder-image-fallback .oi-mark{width:66px;height:56px}
+
+/* Match the supplied horizontal wordmark lettering and color split */
+.brand-name strong{text-transform:none;color:#f4f1e9;font-size:1.18rem;letter-spacing:-.025em}
+.brand-name b{text-transform:none;color:#087df0;font-size:1.18rem;letter-spacing:-.025em}
+@media(max-width:1100px){.brand-name strong,.brand-name b{font-size:1.02rem}}
+@media(max-width:820px){.brand-name strong,.brand-name b{font-size:.9rem}}
+@media(max-width:390px){.brand-name strong,.brand-name b{font-size:.78rem}}
