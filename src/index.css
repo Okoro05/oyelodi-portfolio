@@ -304,3 +304,52 @@ button:disabled{opacity:.65;cursor:wait;transform:none}
  .portfolio-page-loader{animation:none;opacity:0;visibility:hidden;pointer-events:none}
  .portfolio-loader-mark,.portfolio-loader-name,.portfolio-loader-caption,.portfolio-loader-track,.portfolio-loader-status,.portfolio-loader-track span{animation:none;opacity:1;transform:none}
 }
+
+
+/* Motion timing synchronized with the ÒYÈLÓDÌ reference website.
+   Only durations, delays and easing are adjusted here. */
+:root{--portfolio-motion-ease:cubic-bezier(.22,.75,.25,1)}
+.site-header{transition-duration:420ms}
+.nav-links a{transition-duration:480ms;transition-timing-function:ease}
+.nav-cta,.menu-toggle{transition-duration:280ms;transition-timing-function:var(--portfolio-motion-ease)}
+.nav-links.is-open{animation-duration:300ms;animation-timing-function:var(--portfolio-motion-ease)}
+.app-shell main{animation-duration:680ms;animation-delay:80ms;animation-timing-function:var(--portfolio-motion-ease)}
+.motion-reveal{
+  transition-duration:1800ms;
+  transition-timing-function:var(--portfolio-motion-ease);
+  transition-delay:calc(var(--reveal-order,0)*110ms);
+}
+.button,.button-primary,.button-secondary,.button-outline,.button-gold,.text-link{
+  transition-duration:280ms;
+  transition-timing-function:var(--portfolio-motion-ease);
+}
+.project-card,.skill-card,.service-card,.design-service-card,.project-art,.skill-logo-item{
+  transition-duration:1000ms,850ms,1000ms,850ms;
+  transition-timing-function:var(--portfolio-motion-ease),ease,var(--portfolio-motion-ease),ease;
+}
+.hero-image-frame .hero-founder-image,.portrait-placeholder .portfolio-founder-portrait{
+  transition-duration:1500ms,1500ms;
+  transition-timing-function:ease,var(--portfolio-motion-ease);
+}
+.footer-connect a{transition-duration:480ms;transition-timing-function:ease,var(--portfolio-motion-ease)}
+.portfolio-page-loader{
+  animation:portfolio-loader-exit 650ms var(--portfolio-motion-ease) 1550ms forwards;
+}
+.portfolio-loader-mark{animation-duration:900ms;animation-timing-function:var(--portfolio-motion-ease)}
+.portfolio-loader-name{animation-duration:760ms;animation-delay:120ms;animation-timing-function:var(--portfolio-motion-ease)}
+.portfolio-loader-caption{animation-duration:760ms;animation-delay:240ms;animation-timing-function:var(--portfolio-motion-ease)}
+.portfolio-loader-track{animation-duration:760ms;animation-delay:120ms;animation-timing-function:var(--portfolio-motion-ease)}
+.portfolio-loader-track span{
+  animation:portfolio-progress 1250ms var(--portfolio-motion-ease) 120ms infinite;
+}
+.portfolio-loader-status{animation-duration:760ms;animation-delay:240ms;animation-timing-function:var(--portfolio-motion-ease)}
+@media(max-width:720px){
+  .motion-reveal{transition-duration:1500ms;transition-delay:calc(var(--reveal-order,0)*90ms)}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-header,.nav-links a,.nav-cta,.menu-toggle,.button,.button-primary,.button-secondary,.button-outline,.button-gold,.text-link,.project-card,.skill-card,.service-card,.design-service-card,.project-art,.skill-logo-item,.hero-image-frame .hero-founder-image,.portrait-placeholder .portfolio-founder-portrait,.footer-connect a{
+    transition-duration:.01ms!important;transition-delay:0ms!important;
+  }
+  .portfolio-page-loader{animation:none;opacity:0;visibility:hidden;pointer-events:none}
+  .portfolio-loader-mark,.portfolio-loader-name,.portfolio-loader-caption,.portfolio-loader-track,.portfolio-loader-status,.portfolio-loader-track span{animation:none;opacity:1;transform:none}
+}
