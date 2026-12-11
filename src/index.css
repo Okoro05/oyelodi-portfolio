@@ -263,3 +263,44 @@ button:disabled{opacity:.65;cursor:wait;transform:none}
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  .app-shell main,.motion-reveal,.hero-copy .eyebrow,.hero-copy .hero-kicker,.hero-copy h1,.hero-copy .hero-summary,.hero-copy .hero-detail,.hero-copy .button-row,.hero-copy .availability,.hero-visual{opacity:1!important;transform:none!important}
 }
+
+
+/* =========================================================
+   PERSONAL PORTFOLIO: branded page-loading intro
+   Runs on first load and every React Router page transition.
+   ========================================================= */
+.portfolio-page-loader{
+  position:fixed;inset:0;z-index:9999;display:grid;place-items:center;
+  padding:24px;background:#090b10;color:#f3f0e8;
+  animation:portfolio-loader-exit .48s cubic-bezier(.7,0,.3,1) 1.15s forwards;
+  pointer-events:all;
+}
+.portfolio-loader-content{width:min(340px,82vw);display:flex;flex-direction:column;align-items:center;text-align:center}
+.portfolio-loader-mark{width:66px;height:66px;border-radius:18px;font-size:1.55rem;animation:portfolio-mark-arrive .75s cubic-bezier(.2,.7,.2,1) both}
+.portfolio-loader-name{margin:22px 0 4px;font:600 1.18rem "Space Grotesk",Inter,sans-serif;letter-spacing:-.025em;animation:portfolio-loader-rise .7s .12s both}
+.portfolio-loader-caption{font:600 .58rem "Space Grotesk",sans-serif;letter-spacing:.24em;color:#55a5ff;animation:portfolio-loader-rise .7s .2s both}
+.portfolio-loader-track{height:2px;width:100%;margin-top:34px;overflow:hidden;background:rgba(165,173,184,.18);animation:portfolio-loader-rise .7s .28s both}
+.portfolio-loader-track span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#268bff,#8dc4ff);transform:scaleX(0);transform-origin:left;animation:portfolio-progress 1.25s .2s cubic-bezier(.65,0,.35,1) forwards}
+.portfolio-loader-status{margin-top:12px;color:#8995a4;font:500 .61rem "Space Grotesk",sans-serif;letter-spacing:.08em;animation:portfolio-loader-rise .7s .32s both}
+@keyframes portfolio-mark-arrive{from{opacity:0;transform:translateY(16px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes portfolio-loader-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes portfolio-progress{to{transform:scaleX(1)}}
+@keyframes portfolio-loader-exit{to{opacity:0;visibility:hidden;transform:scale(1.015)}}
+
+/* Footer: contact and social links sit together directly below the identity. */
+.footer-inner{display:flex!important;flex-direction:column;align-items:flex-start!important;justify-items:initial!important;gap:19px!important}
+.footer-identity{display:flex;align-items:center;gap:13px;width:100%}
+.footer-connect{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;width:100%;padding-left:55px}
+.footer-connect a{display:inline-flex;align-items:center;gap:5px;color:#a5adb8;font:500 .72rem Inter,sans-serif;transition:color .28s ease,transform .28s ease}
+.footer-connect a:hover{color:#55a5ff;transform:translateY(-2px)}
+.footer-connect .footer-contact-link{color:#55a5ff;font-weight:600}
+.footer-copyright{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:5px;padding-top:17px;border-top:1px solid var(--line);color:#8995a4;font:500 .63rem Inter,sans-serif}
+@media(max-width:600px){
+ .footer-inner{gap:17px!important}
+ .footer-connect{padding-left:0;gap:12px 18px}
+ .footer-copyright{align-items:flex-start;flex-direction:column;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .portfolio-page-loader{animation:none;opacity:0;visibility:hidden;pointer-events:none}
+ .portfolio-loader-mark,.portfolio-loader-name,.portfolio-loader-caption,.portfolio-loader-track,.portfolio-loader-status,.portfolio-loader-track span{animation:none;opacity:1;transform:none}
+}
