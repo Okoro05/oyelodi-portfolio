@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState, type FormEvent } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
-import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Code2, ExternalLink, Menu, X } from "lucide-react";
+import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Code2, ExternalLink, Menu, X, Send, Moon } from "lucide-react";
 import type { IconType } from "react-icons";
 import { SiTypescript, SiJavascript, SiPython, SiPhp, SiDart, SiMysql, SiReact, SiVite, SiTailwindcss, SiHtml5, SiCss, SiNodedotjs, SiFastapi, SiPostgresql, SiSqlite, SiOpencv, SiGit, SiGithub, SiVercel, SiRender, SiPostman, SiFigma, SiOnnx } from "react-icons/si";
 
@@ -83,7 +83,7 @@ function Header() {
   <button className="menu-toggle" type="button" aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{open?<X/>:<Menu/>}</button>
   <nav className={"nav-links"+(open?" is-open":"")} aria-label="Main navigation">
    {links.map(([path,label])=><NavLink key={path} to={path} end={path==="/"} onClick={close} className={({isActive})=>isActive?"active":""}>{label}</NavLink>)}
-   <Link className="nav-cta" to="/contact" onClick={close}><ArrowUpRight size={16}/> Hire Me</Link>
+   <Link className="nav-cta" to="/contact" onClick={close}><Send size={16}/> Hire Me</Link><span className="nav-appearance-divider" aria-hidden="true"/><span className="nav-appearance-badge" role="img" aria-label="Dark appearance"><Moon size={19}/></span>
   </nav>
  </div></header>;
 }
