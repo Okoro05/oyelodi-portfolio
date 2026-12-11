@@ -194,7 +194,7 @@ export default function App() {
 
   useEffect(()=>{
     setShowPageLoader(true);
-    const timer=window.setTimeout(()=>setShowPageLoader(false),1650);
+    const timer=window.setTimeout(()=>setShowPageLoader(false),2300);
     return()=>window.clearTimeout(timer);
   },[location.pathname]);
 
@@ -214,7 +214,7 @@ export default function App() {
     },{threshold:0.12,rootMargin:"0px 0px -45px 0px"});
     targets.forEach((target,index)=>{
       target.classList.add("motion-reveal");
-      target.style.setProperty("--reveal-delay",`${Math.min(index%4,3)*140}ms`);
+      target.style.setProperty("--reveal-order",String(index%6));
       observer.observe(target);
     });
     return()=>observer.disconnect();
