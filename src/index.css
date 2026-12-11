@@ -451,3 +451,9 @@ button:disabled{opacity:.65;cursor:wait;transform:none}
  .brand-name strong,.brand-name b{font-size:.68rem}
  .brand-name small{font-size:.34rem;letter-spacing:.035em}
 }
+
+/* Reference navigation's right-side appearance badge */
+.nav-appearance-divider{display:block;width:1px;height:42px;background:rgba(244,244,244,.78);margin-left:-10px}
+.nav-appearance-badge{width:43px;height:43px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.09);color:#f5f5f5;box-shadow:0 4px 18px rgba(0,0,0,.22);flex:0 0 auto}
+.nav-appearance-badge svg{stroke-width:2.4}
+@media(max-width:820px){.nav-appearance-divider,.nav-appearance-badge{display:none}}
