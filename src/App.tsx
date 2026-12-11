@@ -3,8 +3,6 @@ import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Code2, ExternalLink, Palette } from "lucide-react";
 import type { IconType } from "react-icons";
 import { SiTypescript, SiJavascript, SiPython, SiPhp, SiDart, SiMysql, SiReact, SiVite, SiTailwindcss, SiHtml5, SiCss, SiNodedotjs, SiFastapi, SiPostgresql, SiSqlite, SiOpencv, SiGit, SiGithub, SiVercel, SiRender, SiPostman, SiFigma, SiOnnx } from "react-icons/si";
-import logoIcon from "../assets/logo-icon.png";
-import logoFull from "../assets/logo-full.png";
 import cvFile from "../cv.pdf?url";
 import * as pdfjsLib from "pdfjs-dist";
 import pdfWorkerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
@@ -63,67 +61,30 @@ const skillGroups = [
   { title: "Tools & Workflow", items: ["Git", "GitHub", "VS Code", "Vercel", "Render", "Postman"] },
 ];
 
+function OIMark({className=""}:{className?:string}){return <span className={"oi-mark "+className} aria-label="OI monogram"><span>O</span><i>I</i></span>;}
 function Header() {
-  const links = [
-    ["/", "Home"], ["/about", "About"], ["/skills", "Skills"],
-    ["/projects", "Projects"], ["/design", "Design"], ["/contact", "Contact"],
-  ];
-  return (
-    <header className="site-header">
-      <div className="container nav-shell">
-        <Link to="/" className="brand">
-          <img src={logoIcon} alt="" /><span>ÒYÈLÓDÌ</span>
-        </Link>
-        <nav className="nav-links" aria-label="Main navigation">
-          {links.map(([path, label]) => (
-            <NavLink key={path} to={path} end={path === "/"} className={({isActive}) => isActive ? "active" : ""}>{label}</NavLink>
-          ))}
-          <Link className="nav-cta" to="/cv">View CV <ExternalLink size={14}/></Link>
-        </nav>
-      </div>
-    </header>
-  );
+ const [open,setOpen]=useState(false);
+ const links=[["/","Home"],["/about","About"],["/skills","Skills"],["/projects","Projects"],["/design","Design"],["/services","Services"],["/contact","Contact"]];
+ const close=()=>setOpen(false);
+ return <header className="site-header"><div className="container nav-shell"><Link to="/" className="brand" onClick={close}><OIMark/><span className="brand-name">Oyelodi Inioluwanimi<small>CREATIVE · TECHNOLOGY</small></span></Link><button className="menu-toggle" type="button" aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{open?<X/>:<Menu/>}</button><nav className={"nav-links"+(open?" is-open":"")} aria-label="Main navigation">{links.map(([path,label])=><NavLink key={path} to={path} end={path==="/"} onClick={close} className={({isActive})=>isActive?"active":""}>{label}</NavLink>)}<Link className="nav-cta" to="/contact" onClick={close}>Hire me <ArrowUpRight size={15}/></Link></nav></div></header>;
 }
-
 function Footer({socialLinks,profile}:{socialLinks:SocialLink[];profile:PublicProfile}) {
-  return <footer className="site-footer"><div className="container footer-inner">
-    <div><span className="footer-brand">ÒYÈLÓDÌ</span><p>Build with purpose. Design with intention.</p><div className="footer-social-links">{socialLinks.map(s=><a key={s.platform} href={s.url} target="_blank" rel="noreferrer">{s.platform} <ArrowUpRight size={13}/></a>)}</div></div>
-    <p>© {new Date().getFullYear()} ÒYÈLÓDÌ. {profile.location}.</p>
-    <a href="mailto:inijesukyau@gmail.com">Let's talk <ArrowUpRight size={15}/></a>
-  </div></footer>;
+ return <footer className="site-footer"><div className="container footer-inner"><div className="footer-identity"><OIMark/><div><strong>Oyelodi Inioluwanimi</strong><p>Creative thinking. Thoughtful technology.</p></div></div><div className="footer-social-links">{socialLinks.map(s=><a key={s.platform} href={s.url} target="_blank" rel="noreferrer">{s.platform}<ArrowUpRight size={13}/></a>)}</div><div className="footer-meta"><span>© {new Date().getFullYear()} Oyelodi Inioluwanimi</span><a href="mailto:inijesukyau@gmail.com">Get in touch <ArrowUpRight size={14}/></a></div></div></footer>;
 }
-
 function PageIntro({eyebrow, title, description}: {eyebrow:string; title:string; description:string}) {
   return <div className="page-intro"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p className="lead">{description}</p></div>;
 }
 
 function Home({projects,profile}:{projects:Project[];profile:PublicProfile}) {
-  return <main>
-    <section className="hero-section"><div className="hero-glow" />
-      <div className="container hero-grid">
-        <div className="hero-copy"><p className="eyebrow"><span className="status-dot"/> {profile.role.toUpperCase()}</p>
-          <img className="hero-logo" src={logoFull} alt="ÒYÈLÓDÌ · Create, Edit, Inspire" />
-          <h1>Ideas into <em>working systems.</em></h1>
-          <p className="lead">I build thoughtful digital products and visual identities, bringing engineering, AI and creative design together from the first idea to the final experience.</p>
-          <div className="button-row"><Link className="button button-gold" to="/projects">Explore my projects <ArrowUpRight size={17}/></Link><Link className="button button-outline" to="/about">Meet the developer <ArrowRight size={17}/></Link></div>
-          <p className="availability"><span className="status-dot"/> Available for freelance · Remote · Contract</p>
-        </div>
-        <div className="hero-card"><div className="terminal-top"><span/><span/><span/><small>OYÉLÓDÌ / PROFILE</small></div><div className="terminal-content">
-          <p className="terminal-muted">const developer = &#123;</p><p><b>name:</b> "{profile.name}",</p><p><b>focus:</b> ["Software", "AI", "Design"],</p><p><b>approach:</b> "End-to-end thinking",</p><p><b>based:</b> "{profile.location}"</p><p className="terminal-muted">&#125;;</p>
-          <div className="terminal-divider"/><div className="terminal-foot"><span><Code2 size={15}/> SYSTEMS & SOFTWARE</span><span><Palette size={15}/> CREATIVE DESIGN</span></div>
-        </div></div>
-      </div>
-      <div className="hero-bottom container"><span>01 / 06 — INTRODUCTION</span><span>SCROLL TO EXPLORE <ArrowDownRight size={14}/></span></div>
-    </section>
-    <section className="section-block"><div className="container split-callout"><div><p className="eyebrow">WHAT I DO</p><h2>Engineering with a creative point of view.</h2></div><div><p className="body-copy">From full-stack applications to healthcare technology and brand design, I care about how a product works, how it feels and how clearly it communicates.</p><Link className="text-link" to="/about">More about me <ArrowUpRight size={16}/></Link></div></div></section>
-    <section className="section-block section-tint"><div className="container"><div className="section-heading"><div><p className="eyebrow">SELECTED WORK</p><h2>Built to solve real problems.</h2></div><Link className="text-link" to="/projects">View all projects <ArrowUpRight size={16}/></Link></div><div className="project-grid">{projects.map(p => <ProjectCard key={p.number} project={p}/>)}</div></div></section>
-    <section className="section-block"><div className="container final-cta"><p className="eyebrow">HAVE A PROJECT IN MIND?</p><h2>Let's make something useful.</h2><Link className="button button-gold" to="/contact">Start a conversation <ArrowUpRight size={17}/></Link></div></section>
-  </main>;
+ return <main><section className="hero-section"><div className="hero-grid-pattern"/><div className="container hero-grid"><div className="hero-copy"><p className="eyebrow"><span className="status-dot"/> {profile.role}</p><p className="hero-kicker">PERSONAL PORTFOLIO <span>/</span> NIGERIA</p><h1>Oyelodi<br/><em>Inioluwanimi.</em></h1><p className="hero-summary">I bring creative design and software engineering together to shape clear visual identities and useful digital products.</p><p className="hero-detail">From graphic design and visual communication to web development, full-stack systems and applied AI, I enjoy turning ideas into experiences people can use.</p><div className="button-row"><Link className="button button-primary" to="/projects">Explore selected work <ArrowUpRight size={17}/></Link><Link className="button button-secondary" to="/contact">Contact me <ArrowRight size={17}/></Link></div><div className="availability"><span className="status-dot"/> Open to remote, freelance and contract opportunities</div></div><div className="hero-visual"><div className="hero-image-frame"><img src={profile.portrait||"/founder-portrait.png"} alt="Portrait of Oyelodi Inioluwanimi" fetchPriority="high"/><div className="image-index">OI / 001</div></div><div className="hero-monogram-panel"><OIMark className="hero-large-mark"/><span>DESIGN × ENGINEERING</span><b>Ideas made tangible.</b></div><div className="hero-coordinate">NIGERIA<br/>CREATIVE / TECH</div></div></div><div className="container hero-bottom"><span>01 — INTRODUCTION</span><span>SCROLL TO EXPLORE <ArrowDownRight size={14}/></span></div></section>
+ <section className="section-block intro-band"><div className="container split-callout"><div><p className="eyebrow">A CREATIVE + TECHNICAL PRACTICE</p><h2>Different disciplines.<br/><em>One thoughtful approach.</em></h2></div><div><p className="body-copy">I work across the visual and technical sides of digital products. That means caring about the system behind an experience and the details people see, feel and interact with.</p><Link className="text-link" to="/about">More about me <ArrowUpRight size={16}/></Link></div></div></section>
+ <section className="section-block section-tint" id="selected-work"><div className="container"><div className="section-heading"><div><p className="eyebrow">SELECTED WORK</p><h2>Projects with a purpose.</h2></div><Link className="text-link" to="/projects">All projects <ArrowUpRight size={16}/></Link></div><div className="project-grid">{projects.slice(0,4).map(p=><ProjectCard key={p.number} project={p}/>)}</div></div></section>
+ <section className="section-block"><div className="container service-preview"><div><p className="eyebrow">HOW I CAN HELP</p><h2>Creative clarity.<br/><em>Technical delivery.</em></h2><p className="body-copy">A connected set of creative and engineering services, shaped around what the work actually needs.</p><Link className="text-link" to="/services">Explore services <ArrowUpRight size={16}/></Link></div><div className="service-preview-list"><div><span>01</span><b>Web development</b><ArrowUpRight size={16}/></div><div><span>02</span><b>Software engineering</b><ArrowUpRight size={16}/></div><div><span>03</span><b>Graphic & UI design</b><ArrowUpRight size={16}/></div></div></div></section>
+ <section className="section-block final-cta"><div className="container"><p className="eyebrow">HAVE AN IDEA?</p><h2>Let's make it work.</h2><p className="body-copy">Have a project, a design brief or an opportunity to discuss?</p><Link className="button button-primary" to="/contact">Start a conversation <ArrowUpRight size={17}/></Link></div></section></main>;
 }
-
 type Project = typeof projects[number];
 function ProjectCard({project}: {project:Project}) {
-  return <article className="project-card"><div className="project-art"><div className="project-art-top"><span>ÒYÈLÓDÌ / SYSTEM {project.number}</span><span>FEATURED WORK</span></div><div className="project-art-center"><span>{project.mark}</span><div className="art-lines"><i/><i/><i/></div></div><div className="project-art-bottom"><span>SELECTED SYSTEM</span><span>{project.number} / 02</span></div></div>
+  return <article className="project-card"><div className="project-art"><div className="project-art-top"><span>OI / SYSTEM {project.number}</span><span>FEATURED WORK</span></div><div className="project-art-center"><span>{project.mark}</span><div className="art-lines"><i/><i/><i/></div></div><div className="project-art-bottom"><span>SELECTED SYSTEM</span><span>{project.number} / 02</span></div></div>
     <div className="project-card-body"><p className="eyebrow">{project.type}</p><h3>{project.name}</h3><p className="body-copy">{project.description}</p><p className="muted-note">{project.status}</p><div className="tag-list">{project.stack.map(s=><span key={s}>{s}</span>)}</div>
       <div className="project-card-footer">{project.liveUrl ? <a className="text-link" href={project.liveUrl} target="_blank" rel="noreferrer" onClick={()=>trackPortfolioEvent("project_opened",{projectSlug:project.mark.toLowerCase()})}>{project.linkLabel} <ExternalLink size={15}/></a> : <span className="muted-note">Project details available on request</span>}<span className="project-number">{project.number}</span></div>
     </div></article>;
@@ -166,11 +127,16 @@ const designServices = [
 ];
 function Design() {
   return <main className="page-main"><div className="container"><PageIntro eyebrow="04 / CREATIVE DESIGN" title="Design that gives ideas a visual voice." description="Graphic design is a core part of my work, not an afterthought. With around five years of design experience, I approach each brief with attention to identity, clarity and craft."/>
-    <section className="design-feature"><div className="design-feature-copy"><p className="eyebrow">ÒYÈLÓDÌ STUDIO / CREATIVE PRACTICE</p><h2>Make it clear. Make it memorable.</h2><p className="body-copy">From brand identity to campaign graphics, I enjoy turning a message into a visual system that feels intentional and consistent. This page introduces the areas I work across while I prepare selected original pieces for the portfolio gallery.</p><Link className="button button-gold" to="/contact">Discuss a design project <ArrowUpRight size={17}/></Link></div><div className="design-feature-art"><div className="design-art-frame"><span>O.</span><i>FORM / FUNCTION / FEELING</i><b>ÒYÈLÓDÌ<br/>STUDIO</b><small>CREATIVE DESIGN PRACTICE · EST. 2021</small></div></div></section>
+    <section className="design-feature"><div className="design-feature-copy"><p className="eyebrow">PERSONAL DESIGN PRACTICE</p><h2>Make it clear. Make it memorable.</h2><p className="body-copy">From brand identity to campaign graphics, I enjoy turning a message into a visual system that feels intentional and consistent. This page introduces the areas I work across while I prepare selected original pieces for the portfolio gallery.</p><Link className="button button-gold" to="/contact">Discuss a design project <ArrowUpRight size={17}/></Link></div><div className="design-feature-art"><div className="design-art-frame"><span>O.</span><i>FORM / FUNCTION / FEELING</i><b>OI<br/>DESIGN</b><small>CREATIVE DESIGN PRACTICE · EST. 2021</small></div></div></section>
     <div className="design-services-heading"><p className="eyebrow">AREAS OF PRACTICE</p><h2>What I can help you create.</h2></div>
     <div className="design-services-grid">{designServices.map(item=><article className="design-service-card" key={item.number}><span className="design-service-number">{item.number}</span><span className="design-service-symbol">{item.icon}</span><h3>{item.title}</h3><p className="body-copy">{item.description}</p></article>)}</div>
     <div className="design-contact-strip"><div><p className="eyebrow">HAVE A DESIGN BRIEF?</p><h2>Let's give it a strong visual direction.</h2></div><Link className="button button-outline" to="/contact">Start a conversation <ArrowUpRight size={16}/></Link></div>
     </div></main>;
+}
+
+function Services() {
+ const items=[["01","Web development","Responsive websites and interfaces built around clear content, useful interactions and maintainable code."],["02","Software engineering","Full-stack application development, API integration and practical system architecture."],["03","Graphic design","Brand identity, campaign graphics, social media visuals and print-ready communication."],["04","UI/UX design","Interface structure, visual hierarchy and user flows that make digital products easier to use."]];
+ return <main className="page-main"><div className="container"><PageIntro eyebrow="05 / SERVICES" title="Creative and technical services." description="I can contribute to a project at the visual, interface or engineering level, or help bring those parts together."/><div className="services-grid">{items.map(([n,title,text])=><article className="service-card" key={n}><div><span>{n}</span><Code2 size={23}/></div><h2>{title}</h2><p className="body-copy">{text}</p><Link to="/contact" className="text-link">Discuss a project <ArrowUpRight size={15}/></Link></article>)}</div><div className="services-note"><h2>Tell me what you are trying to make.</h2><Link className="button button-primary" to="/contact">Contact me <ArrowUpRight size={16}/></Link></div></div></main>;
 }
 
 function Contact({socialLinks,profile}:{socialLinks:SocialLink[];profile:PublicProfile}) {
@@ -278,7 +244,7 @@ function NotFound() {
 export default function App() {
   const [liveProjects,setLiveProjects]=useState<Project[]>(projects);
   const [socialLinks,setSocialLinks]=useState<SocialLink[]>(defaultSocialLinks);
-  const [profile,setProfile]=useState<PublicProfile>({name:"Inioluwanimi Oyelodi",role:"Full-Stack Developer & Creative Designer",location:"Nigeria"});
+  const [profile,setProfile]=useState<PublicProfile>({name:"Oyelodi Inioluwanimi",role:"Full-Stack Developer & Creative Designer",location:"Nigeria",portrait:"/founder-portrait.png"});
   const location=useLocation();
   const lastTrackedPath=useRef("");
   useEffect(()=>{
@@ -303,7 +269,7 @@ export default function App() {
         });
         setLiveProjects(mapped);
         if(Array.isArray(data.socialLinks))setSocialLinks(data.socialLinks);
-        if(data.profile)setProfile((old)=>({...old,...data.profile}));
+        if(data.profile)setProfile((old)=>({...old,...data.profile,name:"Oyelodi Inioluwanimi",portrait:data.profile.portrait||old.portrait}));
       }).catch(()=>{});
     return ()=>{mounted=false;};
   },[]);
@@ -320,5 +286,5 @@ export default function App() {
       }).catch(()=>{});
     }catch{}
   },[location.pathname]);
-  return <div className="app-shell"><Header/><Routes><Route path="/" element={<Home projects={liveProjects} profile={profile}/>}/><Route path="/about" element={<About profile={profile}/>}/><Route path="/skills" element={<Skills/>}/><Route path="/projects" element={<Projects projects={liveProjects}/>}/><Route path="/design" element={<Design/>}/><Route path="/contact" element={<Contact socialLinks={socialLinks} profile={profile}/>}/><Route path="/cv" element={<CVViewer/>}/><Route path="*" element={<NotFound/>}/></Routes><Footer socialLinks={socialLinks} profile={profile}/></div>;
+  return <div className="app-shell"><Header/><Routes><Route path="/" element={<Home projects={liveProjects} profile={profile}/>}/><Route path="/about" element={<About profile={profile}/>}/><Route path="/skills" element={<Skills/>}/><Route path="/projects" element={<Projects projects={liveProjects}/>}/><Route path="/design" element={<Design/>}/><Route path="/services" element={<Services/>}/><Route path="/contact" element={<Contact socialLinks={socialLinks} profile={profile}/>}/><Route path="/cv" element={<CVViewer/>}/><Route path="*" element={<NotFound/>}/></Routes><Footer socialLinks={socialLinks} profile={profile}/></div>;
 }
