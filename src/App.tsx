@@ -34,6 +34,26 @@ const projects = [
     linkLabel: "Open live preview",
     mark: "EDU",
   },
+  {
+    number: "03",
+    name: "AnemoScan IQA Monitor",
+    type: "Healthcare Technology · Image Quality Assurance",
+    description: "A supporting quality-assurance tool for reviewing conjunctival image suitability and helping maintain consistent image capture before analysis.",
+    stack: ["Python", "Computer Vision", "Image Processing"],
+    status: "Supporting project · Details available on request",
+    linkLabel: "Project details",
+    mark: "IQA",
+  },
+  {
+    number: "04",
+    name: "HemoVision Image Quality Scanner",
+    type: "Healthcare Technology · Image Analysis",
+    description: "An image quality scanning project focused on assessing submitted eye images and supporting a more reliable image review workflow.",
+    stack: ["Python", "Computer Vision", "Image Quality"],
+    status: "Supporting project · Details available on request",
+    linkLabel: "Project details",
+    mark: "HV",
+  },
 ];
 
 const skillGroups = [
