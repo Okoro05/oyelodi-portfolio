@@ -80,8 +80,11 @@ function Header() {
 function Footer({socialLinks}:{socialLinks:SocialLink[]}) {
  return <footer className="site-footer"><div className="container footer-inner">
   <div className="footer-identity"><OIMark/><div><strong>Oyelodi Inioluwanimi</strong><p>Creative thinking. Thoughtful technology.</p></div></div>
-  <div className="footer-social-links">{socialLinks.map(s=><a key={s.platform} href={s.url} target="_blank" rel="noreferrer">{s.platform}<ArrowUpRight size={13}/></a>)}</div>
-  <div className="footer-meta"><a href="mailto:inijesukyau@gmail.com">Get in touch <ArrowUpRight size={14}/></a><span>© {new Date().getFullYear()} Oyelodi Inioluwanimi</span></div>
+  <div className="footer-connect" aria-label="Contact and social links">
+   <a className="footer-contact-link" href="mailto:inijesukyau@gmail.com">Get in touch <ArrowUpRight size={14}/></a>
+   {socialLinks.map(s=><a key={s.platform} href={s.url} target="_blank" rel="noopener noreferrer">{s.platform}<ArrowUpRight size={13}/></a>)}
+  </div>
+  <div className="footer-copyright"><span>© 2026 Oyelodi Inioluwanimi. All rights reserved.</span><span>Creative · Technology · Design</span></div>
  </div></footer>;
 }
 function PageIntro({eyebrow, title, description}: {eyebrow:string; title:string; description:string}) {
@@ -187,6 +190,13 @@ export default function App() {
   const [socialLinks]=useState<SocialLink[]>(defaultSocialLinks);
   const [profile]=useState<PublicProfile>({name:"Oyelodi Inioluwanimi",role:"Full-Stack Developer & Creative Designer",location:"Nigeria"});
   const location=useLocation();
+  const [showPageLoader,setShowPageLoader]=useState(true);
+
+  useEffect(()=>{
+    setShowPageLoader(true);
+    const timer=window.setTimeout(()=>setShowPageLoader(false),1650);
+    return()=>window.clearTimeout(timer);
+  },[location.pathname]);
 
   useEffect(()=>{
     const root=document.querySelector("main");
@@ -212,5 +222,15 @@ export default function App() {
 
   useEffect(()=>{window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});},[location.pathname]);
 
-  return <div className="app-shell"><Header/><Routes><Route path="/" element={<Home projects={liveProjects} profile={profile}/>}/><Route path="/about" element={<About profile={profile}/>}/><Route path="/skills" element={<Skills/>}/><Route path="/projects" element={<Projects projects={liveProjects}/>}/><Route path="/design" element={<Design/>}/><Route path="/services" element={<Services/>}/><Route path="/contact" element={<Contact socialLinks={socialLinks} profile={profile}/>}/><Route path="/cv" element={<Suspense fallback={<main className="page-main"><div className="container"><p role="status">Loading CV viewer…</p></div></main>}><CVViewer/></Suspense>}/><Route path="*" element={<NotFound/>}/></Routes><Footer socialLinks={socialLinks}/></div>;
+  return <div className="app-shell">
+    {showPageLoader&&<div className="portfolio-page-loader" role="status" aria-live="polite" aria-label="Loading page">
+      <div className="portfolio-loader-content">
+        <OIMark className="portfolio-loader-mark"/>
+        <p className="portfolio-loader-name">Oyelodi Inioluwanimi</p>
+        <span className="portfolio-loader-caption">CREATIVE · TECHNOLOGY</span>
+        <div className="portfolio-loader-track"><span/></div>
+        <span className="portfolio-loader-status">Preparing your experience</span>
+      </div>
+    </div>}
+    <Header/><Routes><Route path="/" element={<Home projects={liveProjects} profile={profile}/>}/><Route path="/about" element={<About profile={profile}/>}/><Route path="/skills" element={<Skills/>}/><Route path="/projects" element={<Projects projects={liveProjects}/>}/><Route path="/design" element={<Design/>}/><Route path="/services" element={<Services/>}/><Route path="/contact" element={<Contact socialLinks={socialLinks} profile={profile}/>}/><Route path="/cv" element={<Suspense fallback={<main className="page-main"><div className="container"><p role="status">Loading CV viewer…</p></div></main>}><CVViewer/></Suspense>}/><Route path="*" element={<NotFound/>}/></Routes><Footer socialLinks={socialLinks}/></div>;
 }
