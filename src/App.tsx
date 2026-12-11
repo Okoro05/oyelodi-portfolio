@@ -1,12 +1,8 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Code2, ExternalLink, Menu, X } from "lucide-react";
 import type { IconType } from "react-icons";
 import { SiTypescript, SiJavascript, SiPython, SiPhp, SiDart, SiMysql, SiReact, SiVite, SiTailwindcss, SiHtml5, SiCss, SiNodedotjs, SiFastapi, SiPostgresql, SiSqlite, SiOpencv, SiGit, SiGithub, SiVercel, SiRender, SiPostman, SiFigma, SiOnnx } from "react-icons/si";
-import cvFile from "../cv.pdf?url";
-import * as pdfjsLib from "pdfjs-dist";
-import pdfWorkerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
-pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
 const liveAnemoScan = "https://anemoscan-binary-frontend.vercel.app";
 const liveEduPlatform = "https://edu-platform-okoro2.vercel.app";
@@ -155,88 +151,7 @@ function Contact({socialLinks,profile}:{socialLinks:SocialLink[];profile:PublicP
     </div></div></main>;
 }
 
-function CVViewer() {
-  const [document, setDocument] = useState<pdfjsLib.PDFDocumentProxy | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [pageNumbers, setPageNumbers] = useState<number[]>([]);
-  const viewerRef = useRef<HTMLDivElement>(null);
-  const canvasRefs = useRef<(HTMLCanvasElement | null)[]>([]);
-
-  useEffect(() => {
-    let active = true;
-    const task = pdfjsLib.getDocument({ url: cvFile });
-    task.promise.then((pdf) => {
-      if (!active) { void pdf.destroy(); return; }
-      setDocument(pdf);
-      setPageNumbers(Array.from({ length: pdf.numPages }, (_, index) => index + 1));
-      setLoading(false);
-    }).catch((reason: unknown) => {
-      if (!active) return;
-      setError(reason instanceof Error ? reason.message : "The CV could not be displayed.");
-      setLoading(false);
-    });
-    return () => {
-      active = false;
-      void task.destroy();
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!document || !viewerRef.current) return;
-    let cancelled = false;
-    let renderTasks: Array<ReturnType<Awaited<ReturnType<typeof document.getPage>>["render"]>> = [];
-    const renderPages = async () => {
-      renderTasks.forEach((task) => task.cancel());
-      renderTasks = [];
-      const containerWidth = viewerRef.current?.clientWidth ?? 800;
-      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-      for (const pageNumber of pageNumbers) {
-        if (cancelled) return;
-        const canvas = canvasRefs.current[pageNumber - 1];
-        if (!canvas) continue;
-        const page = await document.getPage(pageNumber);
-        const baseViewport = page.getViewport({ scale: 1 });
-        const scale = Math.max(0.5, (containerWidth - 32) / baseViewport.width);
-        const viewport = page.getViewport({ scale });
-        const context = canvas.getContext("2d");
-        if (!context) continue;
-        canvas.width = Math.floor(viewport.width * pixelRatio);
-        canvas.height = Math.floor(viewport.height * pixelRatio);
-        canvas.style.width = `${viewport.width}px`;
-        canvas.style.height = `${viewport.height}px`;
-        const task = page.render({
-          canvasContext: context,
-          viewport,
-          transform: pixelRatio === 1 ? undefined : [pixelRatio, 0, 0, pixelRatio, 0, 0]
-        });
-        renderTasks.push(task);
-        try { await task.promise; } catch (reason) {
-          if (!cancelled && !(reason instanceof Error && reason.name === "RenderingCancelledException")) {
-            setError("A page of the CV could not be rendered.");
-          }
-        }
-      }
-    };
-    void renderPages();
-    const observer = new ResizeObserver(() => { void renderPages(); });
-    observer.observe(viewerRef.current);
-    return () => {
-      cancelled = true;
-      observer.disconnect();
-      renderTasks.forEach((task) => task.cancel());
-    };
-  }, [document, pageNumbers]);
-
-  return <main className="page-main"><div className="container">
-    <PageIntro eyebrow="CV / CURRICULUM VITAE" title="Oyelodi Inioluwanimi" description="Professional experience, technical skills and education."/>
-    {loading && <p role="status" className="muted-note">Loading CV…</p>}
-    {error && <p role="alert" className="muted-note">{error}</p>}
-    <div ref={viewerRef} style={{width:"100%",display:"grid",justifyItems:"center",gap:20,padding:"16px 0",background:"#e8e8e8",borderRadius:10,overflow:"hidden"}}>
-      {pageNumbers.map((pageNumber) => <canvas key={pageNumber} ref={(node) => { canvasRefs.current[pageNumber - 1] = node; }} aria-label={`CV page ${pageNumber}`} style={{display:"block",maxWidth:"100%",height:"auto",background:"#fff",boxShadow:"0 2px 12px rgba(0,0,0,.16)"}} />)}
-    </div>
-  </div></main>;
-}
+const CVViewer = lazy(() => import("./CVViewer"));
 function NotFound() {
   return <main className="page-main"><div className="container not-found"><p className="eyebrow">404 / PAGE NOT FOUND</p><h1>This page isn't here.</h1><Link className="button button-gold" to="/">Return home <ArrowLeft size={16}/></Link></div></main>;
 }
@@ -286,5 +201,5 @@ export default function App() {
       }).catch(()=>{});
     }catch{}
   },[location.pathname]);
-  return <div className="app-shell"><Header/><Routes><Route path="/" element={<Home projects={liveProjects} profile={profile}/>}/><Route path="/about" element={<About profile={profile}/>}/><Route path="/skills" element={<Skills/>}/><Route path="/projects" element={<Projects projects={liveProjects}/>}/><Route path="/design" element={<Design/>}/><Route path="/services" element={<Services/>}/><Route path="/contact" element={<Contact socialLinks={socialLinks} profile={profile}/>}/><Route path="/cv" element={<CVViewer/>}/><Route path="*" element={<NotFound/>}/></Routes><Footer socialLinks={socialLinks}/></div>;
+  return <div className="app-shell"><Header/><Routes><Route path="/" element={<Home projects={liveProjects} profile={profile}/>}/><Route path="/about" element={<About profile={profile}/>}/><Route path="/skills" element={<Skills/>}/><Route path="/projects" element={<Projects projects={liveProjects}/>}/><Route path="/design" element={<Design/>}/><Route path="/services" element={<Services/>}/><Route path="/contact" element={<Contact socialLinks={socialLinks} profile={profile}/>}/><Route path="/cv" element={<Suspense fallback={<main className="page-main"><div className="container"><p role="status">Loading CV viewer…</p></div></main>}><CVViewer/></Suspense>}/><Route path="*" element={<NotFound/>}/></Routes><Footer socialLinks={socialLinks}/></div>;
 }
