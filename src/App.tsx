@@ -26,7 +26,7 @@ const defaultSocialLinks: SocialLink[] = [{platform:"TikTok",url:"https://www.ti
 const projects = [
   {
     number: "01",
-    name: "AnemoScan Platform",
+    name: "AnemoScan",
     type: "Healthcare Technology · Full-Stack Application",
     description: "A healthcare screening platform bringing together a patient-facing experience, AI inference services and an administration workspace.",
     stack: ["React", "FastAPI", "Python", "ONNX", "PostgreSQL"],
@@ -37,7 +37,7 @@ const projects = [
   },
   {
     number: "02",
-    name: "Edu Platform",
+    name: "Education Enterprise Platform",
     type: "Education Technology · Multi-Platform System",
     description: "A modular education platform connecting student, staff and institutional workflows across academic management, finance, campus services and administration. The public frontend preview is available while the wider platform remains in development.",
     stack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "RBAC"],
@@ -172,13 +172,13 @@ export default function App() {
           const original=item.slug==="anemoscan-platform"?projects[0]:item.slug==="edu-platform"?projects[1]:undefined;
           return {
             number:String(index+1).padStart(2,"0"),
-            name:item.title||original?.name||"Portfolio project",
+            name:original?.name||item.title||"Portfolio project",
             type:item.category?item.category+" · Project":original?.type||"Selected project",
             description:item.description||item.summary||original?.description||"",
             stack:original?.stack||[],
-            liveUrl:item.project_url||undefined,
+            liveUrl:item.project_url||original?.liveUrl,
             status:item.slug==="edu-platform"?"Development paused · Public preview available":original?.status||"Published project",
-            linkLabel:"Open live project",
+            linkLabel:original?.linkLabel||"Open live project",
             mark:original?.mark||"OY"
           };
         });
