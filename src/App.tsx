@@ -182,7 +182,8 @@ export default function App() {
             mark:original?.mark||"OY"
           };
         });
-        setLiveProjects(mapped);
+        const enriched=projects.map(base=>{const slug=base.mark==="AS"?"anemoscan-platform":"edu-platform";const remote=data.projects.find((item:any)=>item.slug===slug);return remote?{...base,type:remote.category?remote.category+" · Project":base.type,description:remote.description||remote.summary||base.description,liveUrl:remote.project_url||base.liveUrl}:base;});
+        setLiveProjects([...enriched,...mapped.filter(project=>project.mark==="OY")]);
         if(Array.isArray(data.socialLinks))setSocialLinks(data.socialLinks);
         if(data.profile)setProfile((old)=>({...old,...data.profile,name:"Oyelodi Inioluwanimi",portrait:data.profile.portrait||old.portrait}));
       }).catch(()=>{});
