@@ -198,7 +198,7 @@ function NotFound() {
 export default function App() {
   const [liveProjects]=useState<Project[]>(projects);
   const [socialLinks]=useState<SocialLink[]>(defaultSocialLinks);
-  const [profile]=useState<PublicProfile>({name:"Oyelodi Inioluwanimi",role:"Full-Stack Developer & Creative Designer",location:"Nigeria"});
+  const [profile]=useState<PublicProfile>({name:"Oyelodi Inioluwanimi",role:"Full-Stack Developer & Creative Designer",location:"Ogun State, Nigeria"});
   const location=useLocation();
   const [showPageLoader,setShowPageLoader]=useState(true);
 
