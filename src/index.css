@@ -457,3 +457,32 @@ button:disabled{opacity:.65;cursor:wait;transform:none}
 .nav-appearance-badge{width:43px;height:43px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.09);color:#f5f5f5;box-shadow:0 4px 18px rgba(0,0,0,.22);flex:0 0 auto}
 .nav-appearance-badge svg{stroke-width:2.4}
 @media(max-width:820px){.nav-appearance-divider,.nav-appearance-badge{display:none}}
+
+
+/* Three-tone portfolio color grading: charcoal, deep blue and electric blue.
+   The existing charcoal/ivory identity and blue accents remain unchanged. */
+:root{
+  --portfolio-grade-charcoal:#20242b;
+  --portfolio-grade-navy:#101a2b;
+  --portfolio-grade-electric:#174a78;
+  --portfolio-grade-glow:rgba(54,145,220,.18);
+}
+.hero-section{
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(55,139,207,.2),transparent 42%),
+    radial-gradient(ellipse at 88% 78%,rgba(23,74,120,.32),transparent 46%),
+    linear-gradient(128deg,#0b1018 0%,#20242b 48%,#101a2b 100%);
+}
+.hero-card,.project-art,.portrait-placeholder{
+  background:
+    radial-gradient(ellipse at 88% 12%,rgba(54,145,220,.18),transparent 48%),
+    linear-gradient(138deg,#20242b 0%,#142238 56%,#0b1018 100%);
+}
+.section-tint,.project-card,.skill-card{
+  background-image:linear-gradient(132deg,rgba(32,36,43,.98),rgba(16,26,43,.96) 58%,rgba(23,74,120,.18));
+}
+.final-cta{
+  background:
+    radial-gradient(ellipse at 15% 20%,rgba(54,145,220,.14),transparent 48%),
+    linear-gradient(115deg,#20242b 0%,#17283d 52%,#101a2b 100%);
+}
